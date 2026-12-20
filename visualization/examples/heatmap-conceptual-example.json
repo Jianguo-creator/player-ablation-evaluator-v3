@@ -1,0 +1,110 @@
+{
+  "schema_version": "3.0.0",
+  "figure_id": "heatmap-conceptual-left-halfspace",
+  "figure_type": "heatmap",
+  "title": "概念热区｜左半空间接球倾向（非真实数据）",
+  "subtitle": "只说明分区逻辑：没有坐标点、没有 KDE、不可解读为真实位置",
+  "provenance": {
+    "type": "conceptual",
+    "data_sources": [
+      "战术概念示意：基于教学假设手绘分区，非统计数据"
+    ],
+    "evidence_grade": "D",
+    "description": "由文字战术假设直接映射为分区，未使用任何 Tracking 或 Event 坐标，不存在可用于核密度估计的样本。"
+  },
+  "pitch": {
+    "length": 105,
+    "width": 68,
+    "unit": "m",
+    "coordinate_system": "pitch_105x68_m",
+    "origin": "bottom_left",
+    "attacking_direction": "left_to_right"
+  },
+  "sample": {
+    "period": "概念示例（不对应真实赛季）",
+    "basis_note": "基于“左脚中场在左半空间接球后向内推进”的教学假设；无坐标数据、无样本量、无统计推断"
+  },
+  "data": {
+    "mode": "conceptual",
+    "zones": [
+      {
+        "id": "concept_deep_left",
+        "label": "后场左侧起步",
+        "x0": 12,
+        "x1": 42,
+        "y0": 8,
+        "y1": 30,
+        "level": 1,
+        "note": "假设：低风险出球起点"
+      },
+      {
+        "id": "concept_left_halfspace",
+        "label": "左半空间接球",
+        "x0": 50,
+        "x1": 74,
+        "y0": 20,
+        "y1": 44,
+        "level": 4,
+        "note": "假设：主要接球区域"
+      },
+      {
+        "id": "concept_inside_channel",
+        "label": "肋部接球后内切",
+        "x0": 74,
+        "x1": 88,
+        "y0": 22,
+        "y1": 44,
+        "level": 5,
+        "note": "假设：最高价值区域"
+      },
+      {
+        "id": "concept_final_third_center",
+        "label": "禁区前沿",
+        "x0": 88,
+        "x1": 101,
+        "y0": 22,
+        "y1": 46,
+        "level": 3,
+        "note": "假设：终结或最后一传"
+      },
+      {
+        "id": "concept_left_wing",
+        "label": "左边路开阔接球",
+        "x0": 48,
+        "x1": 78,
+        "y0": 46,
+        "y1": 64,
+        "level": 2,
+        "note": "假设：较开阔但威胁较低"
+      },
+      {
+        "id": "concept_left_wing_final",
+        "label": "左边路推进",
+        "x0": 78,
+        "x1": 98,
+        "y0": 46,
+        "y1": 62,
+        "level": 3,
+        "note": "假设：推进后的传中区域"
+      }
+    ]
+  },
+  "kde": {
+    "enabled": false,
+    "bandwidth": 6.5,
+    "grid_x": 80,
+    "grid_y": 52
+  },
+  "color": {
+    "map": "YlOrRd",
+    "scale": "linear",
+    "vmin": 0.0,
+    "vmax": null,
+    "invert": false
+  },
+  "limitations": [
+    "非真实数据：仅为无坐标的概念热区示意，不能解读为球员真实活动位置",
+    "分区边界与等级由规则人为设定，不代表 KDE 密度、事件频数或概率",
+    "等级仅用于教学排序，未经任何统计校准"
+  ]
+}

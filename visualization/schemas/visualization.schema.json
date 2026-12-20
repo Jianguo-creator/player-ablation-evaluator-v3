@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Jianguo-creator/player-ablation-evaluator-v3/main/visualization/schemas/visualization.schema.json",
+  "title": "Player Ablation Evaluator v3 Visualization Spec",
+  "description": "热图与逻辑图 JSON 规格。结构合法不等于统计充分；无坐标不得伪装真实热图。",
+  "oneOf": [
+    { "$ref": "#/$defs/heatmapSpec" },
+    { "$ref": "#/$defs/diagramSpec" }
+  ],
+  "$defs": {
+    "schemaVersion": {
+      "const": "3.0.0"
+    },
+    "figureId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "nonEmptyText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "shortText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "data_sources", "evidence_grade", "description"],
+      "properties": {
+        "type": {
+          "enum": ["observed", "synthetic_demo", "conceptual"]
+        },
+        "data_sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyText" }
+        },
+        "evidence_grade": {
+          "enum": ["A", "B", "C", "D"]
+        },
+        "description": { "$ref": "#/$defs/nonEmptyText" }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/nonEmptyText" }
+    },
+    "pitch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length", "width", "unit", "coordinate_system", "origin", "attacking_direction"],
+      "properties": {
+        "length": { "const": 105 },
+        "width": { "const": 68 },
+        "unit": { "const": "m" },
+        "coordinate_system": { "const": "pitch_105x68_m" },
+        "origin": { "const": "bottom_left" },
+        "attacking_direction": { "enum": ["left_to_right", "right_to_left"] }
+      }
+    },
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "n_events": { "type": "integer", "minimum": 1 },
+        "n_matches": { "type": "integer", "minimum": 1 },
+        "minutes": { "type": "number", "minimum": 0.001 },
+        "period": { "$ref": "#/$defs/shortText" },
+        "competition": { "$ref": "#/$defs/shortText" },
+        "team_context": { "$ref": "#/$defs/shortText" },
+        "event_filter": { "$ref": "#/$defs/nonEmptyText" },
+        "basis_note": { "$ref": "#/$defs/nonEmptyText" }
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 105 },
+        "y": { "type": "number", "minimum": 0, "maximum": 68 },
+        "weight": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "zone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "x0", "x1", "y0", "y1", "level"],
+      "properties": {
+        "id": { "$ref": "#/$defs/figureId" },
+        "label": { "$ref": "#/$defs/shortText" },
+        "x0": { "type": "number", "minimum": 0, "maximum": 105 },
+        "x1": { "type": "number", "minimum": 0, "maximum": 105 },
+        "y0": { "type": "number", "minimum": 0, "maximum": 68 },
+        "y1": { "type": "number", "minimum": 0, "maximum": 68 },
+        "level": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "note": { "$ref": "#/$defs/nonEmptyText" }
+      }
+    },
+    "coordinateData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "points"],
+      "properties": {
+        "mode": { "const": "coordinates" },
+        "points": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/point" }
+        }
+      }
+    },
+    "conceptualData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "zones"],
+      "properties": {
+        "mode": { "const": "conceptual" },
+        "zones": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": { "$ref": "#/$defs/zone" }
+        }
+      }
+    },
+    "kde": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "bandwidth", "grid_x", "grid_y"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "bandwidth": { "type": "number", "exclusiveMinimum": 0, "maximum": 105 },
+        "grid_x": { "type": "integer", "minimum": 20, "maximum": 240 },
+        "grid_y": { "type": "integer", "minimum": 12, "maximum": 160 }
+      }
+    },
+    "color": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["map", "scale", "vmin", "vmax", "invert"],
+      "properties": {
+        "map": { "$ref": "#/$defs/shortText" },
+        "scale": { "enum": ["linear", "quantile"] },
+        "vmin": { "type": "number", "minimum": 0 },
+        "vmax": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "invert": { "type": "boolean" }
+      }
+    },
+    "heatmapSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version", "figure_id", "figure_type", "title", "provenance",
+        "pitch", "sample", "data", "kde", "color", "limitations"
+      ],
+      "properties": {
+        "schema_version": { "$ref": "#/$defs/schemaVersion" },
+        "figure_id": { "$ref": "#/$defs/figureId" },
+        "figure_type": { "const": "heatmap" },
+        "title": { "$ref": "#/$defs/shortText" },
+        "subtitle": { "$ref": "#/$defs/shortText" },
+        "watermark": { "$ref": "#/$defs/shortText" },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "pitch": { "$ref": "#/$defs/pitch" },
+        "sample": { "$ref": "#/$defs/sample" },
+        "data": {
+          "oneOf": [
+            { "$ref": "#/$defs/coordinateData" },
+            { "$ref": "#/$defs/conceptualData" }
+          ]
+        },
+        "kde": { "$ref": "#/$defs/kde" },
+        "color": { "$ref": "#/$defs/color" },
+        "limitations": { "$ref": "#/$defs/limitations" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "data": { "properties": { "mode": { "const": "coordinates" } } } },
+            "required": ["data"]
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "properties": {
+                  "type": { "enum": ["observed", "synthetic_demo"] }
+                }
+              },
+              "sample": {
+                "required": ["n_events", "n_matches", "minutes", "period", "competition", "team_context"]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "provenance": {
+                "properties": {
+                  "type": { "const": "conceptual" }
+                }
+              },
+              "sample": {
+                "required": ["period", "basis_note"]
+              },
+              "kde": {
+                "properties": {
+                  "enabled": { "const": false }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "diagramSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version", "figure_id", "figure_type", "diagram_type", "title",
+        "source_format", "source", "provenance", "limitations"
+      ],
+      "properties": {
+        "schema_version": { "$ref": "#/$defs/schemaVersion" },
+        "figure_id": { "$ref": "#/$defs/figureId" },
+        "figure_type": { "const": "diagram" },
+        "diagram_type": {
+          "enum": [
+            "ablation_decision_tree",
+            "role_distribution",
+            "coexistence_sequence",
+            "transition_feasibility",
+            "environment_diagnosis"
+          ]
+        },
+        "title": { "$ref": "#/$defs/shortText" },
+        "subtitle": { "$ref": "#/$defs/shortText" },
+        "source_format": { "enum": ["mermaid", "dot"] },
+        "source": { "type": "string", "minLength": 1, "maxLength": 200000 },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "limitations": { "$ref": "#/$defs/limitations" }
+      }
+    }
+  }
+}
+
