@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = "3.0.0"
+SCHEMA_VERSION = "3.1.0"
 FIGURE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 MAX_SOURCE_CHARS = 200_000
 

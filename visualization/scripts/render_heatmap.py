@@ -29,7 +29,7 @@ EXIT_RUNTIME = 1
 EXIT_SPEC = 2
 EXIT_DEPENDENCY = 3
 
-SCHEMA_VERSION = "3.0.0"
+SCHEMA_VERSION = "3.1.0"
 FIGURE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 PITCH_LENGTH = 105.0
 PITCH_WIDTH = 68.0
@@ -771,4 +771,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

@@ -1,6 +1,6 @@
 # 可视化总规范
 
-版本：3.0.0。本规范约束“证据如何进入图表”。图表不能补造数据，不能用精确外观掩盖不确定性。机器可校验的规格见 [visualization.schema.json](schemas/visualization.schema.json)。
+版本：3.1.0。本规范约束“证据如何进入图表”。图表不能补造数据，不能用精确外观掩盖不确定性。机器可校验的规格见 [visualization.schema.json](schemas/visualization.schema.json)。
 
 ## 1. 证据与来源类型
 
@@ -34,7 +34,7 @@
 
 所有 JSON 图表规格顶层含：
 
-`schema_version`（`"3.0.0"`）、`figure_id`（字母/数字开头的稳定标识）、`figure_type`（`heatmap` 或 `diagram`）、`title`、`provenance`、`limitations`。热图还必须有 `pitch`、`sample`、`data`、`kde`、`color`；逻辑图还必须有 `diagram_type`、`source_format`、`source`。
+`schema_version`（`"3.1.0"`）、`figure_id`（字母/数字开头的稳定标识）、`figure_type`（`heatmap` 或 `diagram`）、`title`、`provenance`、`limitations`。热图还必须有 `pitch`、`sample`、`data`、`kde`、`color`；逻辑图还必须有 `diagram_type`、`source_format`、`source`。
 
 ## 4. 视觉编码原则
 
@@ -66,4 +66,3 @@
 
 - 热图：JSON 通过 schema 与脚本规则；有坐标示例生成 PNG/SVG 并含水印；概念图无 `--allow-conceptual` 时以非零码失败；有参数时输出带水印；真实坐标不出现“合成/概念”水印。
 - 逻辑图：示例 Mermaid 源码通过脚本并能被 Mermaid 解析；JSON 包装输出合法源码；DOT 输入可输出可被 Graphviz 接受的源码（若本机无渲染器，保留源码与解析/校验记录）。
-

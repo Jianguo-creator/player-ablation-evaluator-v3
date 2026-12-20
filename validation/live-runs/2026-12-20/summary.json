@@ -1,0 +1,831 @@
+{
+  "schema_version": "3.1.0",
+  "report_kind": "live_data_source_check",
+  "started_at_utc": "2026-12-20T10:14:50+00:00",
+  "finished_at_utc": "2026-12-20T10:15:07+00:00",
+  "inputs": {
+    "season_id": "27502",
+    "match_date": "2026-12-20",
+    "zb_news_limit": 5
+  },
+  "counts": {
+    "checks": 12,
+    "pass": 10,
+    "gap": 2,
+    "network_responses_recorded": 60
+  },
+  "ok": true,
+  "checks": [
+    {
+      "name": "dongqiudi.competitions",
+      "source": "dongqiudi",
+      "dataset": "competitions",
+      "outcome": "pass",
+      "upstream_status": "ok",
+      "data_received": true,
+      "records_count": 286,
+      "coverage": {
+        "competitions": 286,
+        "country": "足球分组"
+      },
+      "error_code": null,
+      "error_message": null,
+      "notes": [
+        "赛季与赛事名称来自返回的菜单；仅保留带球员榜的足球赛事。"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "http_status": 200,
+          "bytes": 556459,
+          "sha256": "630166730fcb86323cc9690ce05df642215de2bd1a5680ac05f4d242fc30b0ff",
+          "snapshot_file": "0001-dongqiudi-competitions-630166730fcb.json",
+          "fetched_at_utc": "2026-12-20T10:14:51+00:00"
+        }
+      ]
+    },
+    {
+      "name": "dongqiudi.ranking_types",
+      "source": "dongqiudi",
+      "dataset": "ranking_types:27502",
+      "outcome": "pass",
+      "upstream_status": "ok",
+      "data_received": true,
+      "records_count": 47,
+      "coverage": {
+        "ranking_types": 47
+      },
+      "error_code": null,
+      "error_message": null,
+      "notes": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "http_status": 200,
+          "bytes": 9623,
+          "sha256": "c9296dec317f8c6a4c132e913b8f6f3734d8f4c072140c993a18be213d84c891",
+          "snapshot_file": "0002-dongqiudi-ranking_types-27502-c9296dec317f.json",
+          "fetched_at_utc": "2026-12-20T10:14:51+00:00"
+        }
+      ]
+    },
+    {
+      "name": "dongqiudi.player_stats_all",
+      "source": "dongqiudi",
+      "dataset": "player_stats:27502",
+      "outcome": "pass",
+      "upstream_status": "ok",
+      "data_received": true,
+      "records_count": 410,
+      "coverage": {
+        "season_id": "27502",
+        "requested_types": [
+          "goals",
+          "assists",
+          "yellow_cards",
+          "red_cards",
+          "goal_penalty",
+          "shots",
+          "shots_on_target",
+          "dribbles_attempted",
+          "dribbles_won",
+          "fouled",
+          "big_chance_created",
+          "big_chance_missed",
+          "distance_covered",
+          "number_of_sprints",
+          "top_speed",
+          "key_passes",
+          "passes",
+          "pass_accuracy",
+          "touches",
+          "crosses",
+          "success_crosses",
+          "long_balls",
+          "success_long_balls",
+          "tackles",
+          "interceptions",
+          "clearances",
+          "aerials",
+          "aerials_won",
+          "ground_duels",
+          "ground_duels_won",
+          "last_man_tackle",
+          "error_lead_to_goal",
+          "error_lead_to_shot",
+          "fouls",
+          "dispossessed",
+          "was_dribbled",
+          "saves",
+          "penalty_saves",
+          "box_shot_saves",
+          "runs_out",
+          "runs_out_success",
+          "claims_high",
+          "punches",
+          "total_ball_carries_distance",
+          "total_progression",
+          "rating",
+          "market_value"
+        ],
+        "completed_types": [
+          "goals",
+          "assists",
+          "yellow_cards",
+          "red_cards",
+          "goal_penalty",
+          "shots",
+          "shots_on_target",
+          "dribbles_attempted",
+          "dribbles_won",
+          "fouled",
+          "big_chance_created",
+          "big_chance_missed",
+          "distance_covered",
+          "number_of_sprints",
+          "top_speed",
+          "key_passes",
+          "passes",
+          "pass_accuracy",
+          "touches",
+          "crosses",
+          "success_crosses",
+          "long_balls",
+          "success_long_balls",
+          "tackles",
+          "interceptions",
+          "clearances",
+          "aerials",
+          "aerials_won",
+          "ground_duels",
+          "ground_duels_won",
+          "last_man_tackle",
+          "error_lead_to_goal",
+          "error_lead_to_shot",
+          "fouls",
+          "dispossessed",
+          "was_dribbled",
+          "saves",
+          "penalty_saves",
+          "box_shot_saves",
+          "runs_out",
+          "runs_out_success",
+          "claims_high",
+          "punches",
+          "total_ball_carries_distance",
+          "total_progression",
+          "rating",
+          "market_value"
+        ],
+        "failed_types": [],
+        "matched_players": 410,
+        "returned_players": 410,
+        "player_filter": null,
+        "limit": null
+      },
+      "error_code": null,
+      "error_message": null,
+      "notes": [
+        "榜单通常只含靠前球员，不等于全联赛所有球员。",
+        "不同榜单的指标挂在 metrics 的 '<榜单>.<原始字段>' 键下；缺失榜单不补零。",
+        "球员榜仅覆盖有统计项入选的球员，不应解读为完整出场/伤停/体质数据。"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "http_status": 200,
+          "bytes": 9623,
+          "sha256": "c9296dec317f8c6a4c132e913b8f6f3734d8f4c072140c993a18be213d84c891",
+          "snapshot_file": "0003-dongqiudi-ranking_types-27502-c9296dec317f.json",
+          "fetched_at_utc": "2026-12-20T10:14:51+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 81428,
+          "sha256": "dae3a12695bd73d76492f4a5190a1282d8997bdd80459da8fecd91831d64be36",
+          "snapshot_file": "0004-dongqiudi-player_stats-27502-goals-dae3a12695bd.json",
+          "fetched_at_utc": "2026-12-20T10:14:52+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 80070,
+          "sha256": "ca85f61dc7bdbcabaab80874cf5ab3917d4383b79390717cd16d291dde3cd9cd",
+          "snapshot_file": "0005-dongqiudi-player_stats-27502-assists-ca85f61dc7bd.json",
+          "fetched_at_utc": "2026-12-20T10:14:52+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 85912,
+          "sha256": "1789daaac45afc84cb2bec22327c5129269a1e45bebcc0afc61c8a7020cef40e",
+          "snapshot_file": "0006-dongqiudi-player_stats-27502-yellow_cards-1789daaac45a.json",
+          "fetched_at_utc": "2026-12-20T10:14:52+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 13585,
+          "sha256": "7f4d1773cc9675d2bf4ca596d52be80c5235a864a5bb1bf1c85147890eeb86bb",
+          "snapshot_file": "0007-dongqiudi-player_stats-27502-red_cards-7f4d1773cc96.json",
+          "fetched_at_utc": "2026-12-20T10:14:52+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 10813,
+          "sha256": "d7a3c1f277693dce906d03b43df7a8df2a8e9f83eadf42c196911b3259501c78",
+          "snapshot_file": "0008-dongqiudi-player_stats-27502-goal_penalty-d7a3c1f27769.json",
+          "fetched_at_utc": "2026-12-20T10:14:53+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 59565,
+          "sha256": "8d5f58bfd69b892ee7ccb81828a2c03a7aa9a4a9a19225c479f9c6110f4ea5ee",
+          "snapshot_file": "0009-dongqiudi-player_stats-27502-shots-8d5f58bfd69b.json",
+          "fetched_at_utc": "2026-12-20T10:14:53+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 64241,
+          "sha256": "dd89bd6dd3821a2d3112a72ad574a74c2e4476f18711a604e6f1376eeb3251e7",
+          "snapshot_file": "0010-dongqiudi-player_stats-27502-shots_on_target-dd89bd6dd382.json",
+          "fetched_at_utc": "2026-12-20T10:14:53+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 64342,
+          "sha256": "f534266cda82628fa42f1aa5f785ab0556e294374a699bf12b58a18485ac2f89",
+          "snapshot_file": "0011-dongqiudi-player_stats-27502-dribbles_attempted-f534266cda82.json",
+          "fetched_at_utc": "2026-12-20T10:14:53+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 61320,
+          "sha256": "de91a3ad55e9fa4fa23d3c572985e94d69bf91c6a2ac448f199165fab36bf135",
+          "snapshot_file": "0012-dongqiudi-player_stats-27502-dribbles_won-de91a3ad55e9.json",
+          "fetched_at_utc": "2026-12-20T10:14:54+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 63498,
+          "sha256": "7e85f5a71bf07ac7ac99536f2fbcadb9781854ab94f29063f2ae47fb8980efd4",
+          "snapshot_file": "0013-dongqiudi-player_stats-27502-fouled-7e85f5a71bf0.json",
+          "fetched_at_utc": "2026-12-20T10:14:54+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 64633,
+          "sha256": "990479d66199e131e0a76d104a532fdf0212bab83c668df8c124d37744b8e67a",
+          "snapshot_file": "0014-dongqiudi-player_stats-27502-big_chance_created-990479d66199.json",
+          "fetched_at_utc": "2026-12-20T10:14:54+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 59870,
+          "sha256": "0dc86915d47824fbf1997a4c478e2c5f52b2e4e6fb7b0fbe7646781335dfd165",
+          "snapshot_file": "0015-dongqiudi-player_stats-27502-big_chance_missed-0dc86915d478.json",
+          "fetched_at_utc": "2026-12-20T10:14:54+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 59838,
+          "sha256": "a41eddfd5319f03d48ab5380462b4148d14ed69c5094292d1bca7f609aa3deea",
+          "snapshot_file": "0016-dongqiudi-player_stats-27502-distance_covered-a41eddfd5319.json",
+          "fetched_at_utc": "2026-12-20T10:14:55+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 59850,
+          "sha256": "aaae1cf82667e5961ff100efdcd861eac3ee674ebc2e1b24b428dd0023a5a781",
+          "snapshot_file": "0017-dongqiudi-player_stats-27502-number_of_sprints-aaae1cf82667.json",
+          "fetched_at_utc": "2026-12-20T10:14:55+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 60064,
+          "sha256": "446e0b2d3d9b099486f8a100de18560d8de633c06cecf98810deab330942180a",
+          "snapshot_file": "0018-dongqiudi-player_stats-27502-top_speed-446e0b2d3d9b.json",
+          "fetched_at_utc": "2026-12-20T10:14:55+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 59644,
+          "sha256": "ced3817922a18f3e1bef6b92fa587cd60f95bd4c6a3bbd4d39e42220253d604c",
+          "snapshot_file": "0019-dongqiudi-player_stats-27502-key_passes-ced3817922a1.json",
+          "fetched_at_utc": "2026-12-20T10:14:56+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 58955,
+          "sha256": "8c2d375ebe86d8d339be578bf748383e1f2b325c6f409f7893a2b20bdd044731",
+          "snapshot_file": "0020-dongqiudi-player_stats-27502-passes-8c2d375ebe86.json",
+          "fetched_at_utc": "2026-12-20T10:14:56+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 64740,
+          "sha256": "71e1f609c34a010837025457c876b294e40e68560ff1288dfa5c82073f4e024b",
+          "snapshot_file": "0021-dongqiudi-player_stats-27502-pass_accuracy-71e1f609c34a.json",
+          "fetched_at_utc": "2026-12-20T10:14:56+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 58943,
+          "sha256": "503cba3d2515b6471d65640db75e5ee7bcf8bb10e6bef399623efad2ddd9875e",
+          "snapshot_file": "0022-dongqiudi-player_stats-27502-touches-503cba3d2515.json",
+          "fetched_at_utc": "2026-12-20T10:14:56+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 59541,
+          "sha256": "89e4ecb83484f9235e028b3604aa1d7a781b3b813484533176bf28b324e95f84",
+          "snapshot_file": "0023-dongqiudi-player_stats-27502-crosses-89e4ecb83484.json",
+          "fetched_at_utc": "2026-12-20T10:14:57+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 64630,
+          "sha256": "b56ab63b3354491500e6943e4b2de5162f110f05d41d7e28def2e0cda85d69fd",
+          "snapshot_file": "0024-dongqiudi-player_stats-27502-success_crosses-b56ab63b3354.json",
+          "fetched_at_utc": "2026-12-20T10:14:57+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 58628,
+          "sha256": "80a357591af5218b9f01920cc3840743df67079f24917a071598fdee462d5ba0",
+          "snapshot_file": "0025-dongqiudi-player_stats-27502-long_balls-80a357591af5.json",
+          "fetched_at_utc": "2026-12-20T10:14:57+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 62523,
+          "sha256": "0be35703b8edaba12a7a3f34fad822e9362161eb42cb4479926af8757bb2c0b9",
+          "snapshot_file": "0026-dongqiudi-player_stats-27502-success_long_balls-0be35703b8ed.json",
+          "fetched_at_utc": "2026-12-20T10:14:57+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 58609,
+          "sha256": "72253dcedb0689d3b2c3200c9b5f378805f03a0537d68ce223cf492d63f02780",
+          "snapshot_file": "0027-dongqiudi-player_stats-27502-tackles-72253dcedb06.json",
+          "fetched_at_utc": "2026-12-20T10:14:58+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 63388,
+          "sha256": "047e633808576528c6393a651cb21b64174d24d5b6d7732150b48bcf0d9219f0",
+          "snapshot_file": "0028-dongqiudi-player_stats-27502-interceptions-047e63380857.json",
+          "fetched_at_utc": "2026-12-20T10:14:58+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 59098,
+          "sha256": "46d78c06c5f4422722bbc42e8f5cab3e8d962d95c315dbc63586dc46fcc4d82d",
+          "snapshot_file": "0029-dongqiudi-player_stats-27502-clearances-46d78c06c5f4.json",
+          "fetched_at_utc": "2026-12-20T10:14:58+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 58679,
+          "sha256": "d051b3cbb5f1dbf07b62c17ff134d61f1b3a0a399b2bdbe4bc328ccf246d317f",
+          "snapshot_file": "0030-dongqiudi-player_stats-27502-aerials-d051b3cbb5f1.json",
+          "fetched_at_utc": "2026-12-20T10:14:58+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 65866,
+          "sha256": "36c528253056421c83f995f465cb2a1a56457d15ddf43bd8172642bf64707e13",
+          "snapshot_file": "0031-dongqiudi-player_stats-27502-aerials_won-36c528253056.json",
+          "fetched_at_utc": "2026-12-20T10:14:59+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 60720,
+          "sha256": "48c8901935ab633e787c877b97f2450e553287c74a226e138abdbb3f43d1e402",
+          "snapshot_file": "0032-dongqiudi-player_stats-27502-ground_duels-48c8901935ab.json",
+          "fetched_at_utc": "2026-12-20T10:14:59+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 60102,
+          "sha256": "d6297465f955ba429f8644ded4c2761b15c38610c897f07d2f8f47211fbbff37",
+          "snapshot_file": "0033-dongqiudi-player_stats-27502-ground_duels_won-d6297465f955.json",
+          "fetched_at_utc": "2026-12-20T10:14:59+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 32768,
+          "sha256": "0c37deaeedfa409ce25b0016292ef15a0e1ac79c3338ba72d8277f7228bdd90d",
+          "snapshot_file": "0034-dongqiudi-player_stats-27502-last_man_tackle-0c37deaeedfa.json",
+          "fetched_at_utc": "2026-12-20T10:15:00+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 31367,
+          "sha256": "ae9f6084c28b14cfdb34bf158204323a9753b6dbfeb419ae97218236e57546d5",
+          "snapshot_file": "0035-dongqiudi-player_stats-27502-error_lead_to_goal-ae9f6084c28b.json",
+          "fetched_at_utc": "2026-12-20T10:15:00+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 80949,
+          "sha256": "ce12b3739237ce4446e049fcf623b09acfe21202683c16e490565d127cb3c2af",
+          "snapshot_file": "0036-dongqiudi-player_stats-27502-error_lead_to_shot-ce12b3739237.json",
+          "fetched_at_utc": "2026-12-20T10:15:00+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 70952,
+          "sha256": "7d5922a17e731b114bb9d3f658d7db063d9941e100454ed2f7d3688a6e5ab5f3",
+          "snapshot_file": "0037-dongqiudi-player_stats-27502-fouls-7d5922a17e73.json",
+          "fetched_at_utc": "2026-12-20T10:15:00+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 59348,
+          "sha256": "3c49834da819d674aa80c6b17080458cd94e96af6f3306b64e7ff89a9025e869",
+          "snapshot_file": "0038-dongqiudi-player_stats-27502-dispossessed-3c49834da819.json",
+          "fetched_at_utc": "2026-12-20T10:15:01+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 68773,
+          "sha256": "2ee09a4159f9618db57ec64a7a1582f43170348c397b1acb0770af2b8b907050",
+          "snapshot_file": "0039-dongqiudi-player_stats-27502-was_dribbled-2ee09a4159f9.json",
+          "fetched_at_utc": "2026-12-20T10:15:01+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 12688,
+          "sha256": "4f3da591a74d07e5bdcc34a50ee51c5861d89506122dac17b8670178157abc09",
+          "snapshot_file": "0040-dongqiudi-player_stats-27502-saves-4f3da591a74d.json",
+          "fetched_at_utc": "2026-12-20T10:15:01+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 1548,
+          "sha256": "6d08d80404a4017f25e7aa820abb10fb3726aadf1cf7d13482c7c6deca11abd6",
+          "snapshot_file": "0041-dongqiudi-player_stats-27502-penalty_saves-6d08d80404a4.json",
+          "fetched_at_utc": "2026-12-20T10:15:01+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 12189,
+          "sha256": "db1958808af7b9f2830116e443f9949ef6d82d4fd8caa3c845a7055310d8e670",
+          "snapshot_file": "0042-dongqiudi-player_stats-27502-box_shot_saves-db1958808af7.json",
+          "fetched_at_utc": "2026-12-20T10:15:01+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 11703,
+          "sha256": "c9e05e70c09205e70949c2213eb6e7aee9d445c41d449bb624ff1f81e36f3d9c",
+          "snapshot_file": "0043-dongqiudi-player_stats-27502-runs_out-c9e05e70c092.json",
+          "fetched_at_utc": "2026-12-20T10:15:02+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 11701,
+          "sha256": "9c7ce70d184f57ab9c776b56f0c253c54a57099ecde8d1decc9c9f6c030de015",
+          "snapshot_file": "0044-dongqiudi-player_stats-27502-runs_out_success-9c7ce70d184f.json",
+          "fetched_at_utc": "2026-12-20T10:15:02+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 12638,
+          "sha256": "c81b72b52d6be8b18d55a6106f0f9abe9f298378427ec1f978641bdd0e44121c",
+          "snapshot_file": "0045-dongqiudi-player_stats-27502-claims_high-c81b72b52d6b.json",
+          "fetched_at_utc": "2026-12-20T10:15:02+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 12639,
+          "sha256": "a43c551553cbb358733356c8fdc711b2730f448241967a70cf897dcf4e91f96a",
+          "snapshot_file": "0046-dongqiudi-player_stats-27502-punches-a43c551553cb.json",
+          "fetched_at_utc": "2026-12-20T10:15:03+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 59818,
+          "sha256": "425037cb841b83ced8fc1f4b3de681121841cf99837cf20cce3f5164296aa0f3",
+          "snapshot_file": "0047-dongqiudi-player_stats-27502-total_ball_carries_distance-425037cb841b.json",
+          "fetched_at_utc": "2026-12-20T10:15:03+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 59654,
+          "sha256": "8a555659114087791a4b83f134afd1c4c9622e0ca4479227b5bbfbc5abeb5364",
+          "snapshot_file": "0048-dongqiudi-player_stats-27502-total_progression-8a5556591140.json",
+          "fetched_at_utc": "2026-12-20T10:15:03+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 82118,
+          "sha256": "e95b124b6e8350c6d08396b5640b642fb6a698b37df1418bd6825d0a5955b7a2",
+          "snapshot_file": "0049-dongqiudi-player_stats-27502-rating-e95b124b6e83.json",
+          "fetched_at_utc": "2026-12-20T10:15:03+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 67049,
+          "sha256": "c2f537917b72e60f92bb5305eef95ad11185e57b73f5ee6f5bff17737ba381b5",
+          "snapshot_file": "0050-dongqiudi-player_stats-27502-market_value-c2f537917b72.json",
+          "fetched_at_utc": "2026-12-20T10:15:04+00:00"
+        }
+      ],
+      "catalog_completeness": {
+        "catalog_types": 47,
+        "completed_types": 47,
+        "missing_from_completed": [],
+        "upstream_failed_types": [],
+        "complete": true
+      }
+    },
+    {
+      "name": "dongqiudi.standings",
+      "source": "dongqiudi",
+      "dataset": "standings:27502",
+      "outcome": "pass",
+      "upstream_status": "ok",
+      "data_received": true,
+      "records_count": 20,
+      "coverage": {
+        "season_id": "27502",
+        "rows": 20,
+        "round_groups": 1
+      },
+      "error_code": null,
+      "error_message": null,
+      "notes": [
+        "仅返回接口给出的积分榜字段；不同赛事的分组/阶段含义不同。"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "http_status": 200,
+          "bytes": 9899,
+          "sha256": "b44684af118ae5a286d1679cd97c2f5df2ba70db92a591aadeee2b8250b1a3d4",
+          "snapshot_file": "0051-dongqiudi-standings-27502-b44684af118a.json",
+          "fetched_at_utc": "2026-12-20T10:15:04+00:00"
+        }
+      ]
+    },
+    {
+      "name": "dongqiudi.schedule",
+      "source": "dongqiudi",
+      "dataset": "schedule:27502",
+      "outcome": "pass",
+      "upstream_status": "ok",
+      "data_received": true,
+      "records_count": 380,
+      "coverage": {
+        "season_id": "27502",
+        "matches": 380,
+        "round_groups": 38
+      },
+      "error_code": null,
+      "error_message": null,
+      "notes": [
+        "保留接口原始时间字符串与状态；未开赛比分字段为空是源数据事实。"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "http_status": 200,
+          "bytes": 314334,
+          "sha256": "cfc7251cf3f30d47237114b4ce1a7a80a4e0ad255c93ce894a545fa399870f60",
+          "snapshot_file": "0052-dongqiudi-schedule-27502-cfc7251cf3f3.json",
+          "fetched_at_utc": "2026-12-20T10:15:04+00:00"
+        }
+      ]
+    },
+    {
+      "name": "dongqiudi.matches",
+      "source": "dongqiudi",
+      "dataset": "matches:2026-12-20",
+      "outcome": "pass",
+      "upstream_status": "ok",
+      "data_received": true,
+      "records_count": 25,
+      "coverage": {
+        "soccer_rows": 25,
+        "filter": "cmp_type == 'soccer' 且 date_utc 的 UTC 日期匹配",
+        "raw_rows": 84
+      },
+      "error_code": null,
+      "error_message": null,
+      "notes": [
+        "只收录“重要赛事”接口返回的比赛，不是全球全部赛程。",
+        "date_utc/time_utc/start_play 保留接口原值；筛选按 UTC 日期。"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "http_status": 200,
+          "bytes": 171048,
+          "sha256": "be0d247ce0768bc75507a09b1603d3b7cbccb5a735237f8b7f9b0c7be8d8ea35",
+          "snapshot_file": "0053-dongqiudi-matches-2026-12-20-be0d247ce076.json",
+          "fetched_at_utc": "2026-12-20T10:15:05+00:00"
+        }
+      ]
+    },
+    {
+      "name": "dongqiudi.match:54522402",
+      "source": "dongqiudi",
+      "dataset": "match:54522402",
+      "outcome": "pass",
+      "upstream_status": "ok",
+      "data_received": true,
+      "records_count": 36,
+      "coverage": {
+        "match_id": "54522402",
+        "players": 36,
+        "absences": 0,
+        "has_overview_statistics": true,
+        "has_events": true
+      },
+      "error_code": null,
+      "error_message": null,
+      "notes": [
+        "position_x/position_y 为阵容/阵型站位，不是追踪热区坐标。",
+        "forecasts 是预测阵容，未混入实际出场球员。",
+        "overview.events/statistics 保留接口原始结构；未推算缺失指标。"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "http_status": 200,
+          "bytes": 9200,
+          "sha256": "0ff15ac0aa99925ee7d90e1318bec6c406ecc45b6f916d825b396d8027387818",
+          "snapshot_file": "0054-dongqiudi-match-54522402-detail-0ff15ac0aa99.json",
+          "fetched_at_utc": "2026-12-20T10:15:05+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 41114,
+          "sha256": "57becd322f255716fb84fc7a0a3b0ae8e316a7612fb4d065fc058f107a7f6f7e",
+          "snapshot_file": "0055-dongqiudi-match-54522402-overview-57becd322f25.json",
+          "fetched_at_utc": "2026-12-20T10:15:05+00:00"
+        },
+        {
+          "http_status": 200,
+          "bytes": 68146,
+          "sha256": "37c8e298eb97b857ef39976bc31dab532cf8fd28cba39e13488d831de6071cc1",
+          "snapshot_file": "0056-dongqiudi-match-54522402-lineup-37c8e298eb97.json",
+          "fetched_at_utc": "2026-12-20T10:15:05+00:00"
+        }
+      ]
+    },
+    {
+      "name": "zhibo8.schedule",
+      "source": "zhibo8",
+      "dataset": "schedule:homepage",
+      "outcome": "pass",
+      "upstream_status": "ok",
+      "data_received": true,
+      "records_count": 40,
+      "coverage": {
+        "homepage_football_rows": 40,
+        "returned": 40,
+        "date_filter": null
+      },
+      "error_code": null,
+      "error_message": null,
+      "notes": [
+        "只包含直播吧首页当前展示的足球赛程条目，非全球完整赛程。",
+        "start_time 保留网页 data-time 原值（北京时间本地显示）；未提供历史日期翻页。",
+        "未提供比分/统计字段，不推算比分。"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "http_status": 200,
+          "bytes": 522431,
+          "sha256": "96bf07d901f321f87eeda9fd3d8a350a479237750499d194aa5f57153d159932",
+          "snapshot_file": "0057-zhibo8-schedule-homepage-96bf07d901f3.txt",
+          "fetched_at_utc": "2026-12-20T10:15:06+00:00"
+        }
+      ]
+    },
+    {
+      "name": "zhibo8.news",
+      "source": "zhibo8",
+      "dataset": "news:football",
+      "outcome": "pass",
+      "upstream_status": "ok",
+      "data_received": true,
+      "records_count": 5,
+      "coverage": {
+        "homepage_news_links": 577,
+        "returned": 5
+      },
+      "error_code": null,
+      "error_message": null,
+      "notes": [
+        "资讯列表只提供标题、链接与发布日期；正文需调用 zb article <url> 获取。"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "http_status": 200,
+          "bytes": 367849,
+          "sha256": "a3dc7dd2dce986b913d35c95406c5a6e7c01186b72cca4800eeaf80b7300e307",
+          "snapshot_file": "0058-zhibo8-news-football-a3dc7dd2dce9.txt",
+          "fetched_at_utc": "2026-12-20T10:15:06+00:00"
+        }
+      ]
+    },
+    {
+      "name": "zhibo8.article[1]",
+      "source": "zhibo8",
+      "dataset": "article",
+      "outcome": "pass",
+      "upstream_status": "ok",
+      "data_received": true,
+      "records_count": 2,
+      "coverage": {
+        "paragraphs": 2,
+        "characters": 139,
+        "images": 1
+      },
+      "error_code": null,
+      "error_message": null,
+      "notes": [
+        "正文为文章 div#signals.content 内段落文本；新闻叙述不是官方技术统计。",
+        "published_date_from_url 由链接日期得到；published_time 仅在页面元数据提供时存在。"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "http_status": 200,
+          "bytes": 19395,
+          "sha256": "0f1a8ad58c8f8af9c4b0d40622b79e3fedc90d15263be7d268cf4f6574c7f2ce",
+          "snapshot_file": "0059-zhibo8-article-0f1a8ad58c8f.txt",
+          "fetched_at_utc": "2026-12-20T10:15:06+00:00"
+        }
+      ]
+    },
+    {
+      "name": "wyscout.search",
+      "source": "wyscout",
+      "dataset": "search:player:Erling Haaland",
+      "outcome": "gap",
+      "upstream_status": "auth_required",
+      "data_received": false,
+      "records_count": null,
+      "coverage": {},
+      "error_code": "missing_credentials",
+      "error_message": "缺少 Wyscout 授权凭证。",
+      "notes": [],
+      "limitations": [
+        "未发起网络请求：没有可用的 Wyscout 授权凭证。"
+      ],
+      "evidence": []
+    },
+    {
+      "name": "sofascore.search",
+      "source": "sofascore",
+      "dataset": "search:Erling Haaland",
+      "outcome": "gap",
+      "upstream_status": "error",
+      "data_received": false,
+      "records_count": null,
+      "coverage": {},
+      "error_code": "blocked_or_forbidden",
+      "error_message": "HTTP 403：数据源拒绝访问（可能是反爬/令牌/地域限制）。",
+      "notes": [],
+      "limitations": [
+        "Sofascore 是第三方商业数据平台，不是足球管理机构官方统计接口。",
+        "访问受官网可用性、地域与反爬策略影响；被拒绝时不绕过、不伪造数据。",
+        "返回字段口径与坐标语义以当次原始响应为准，未经确认不得直接当标准指标使用。"
+      ],
+      "evidence": [
+        {
+          "http_status": 403,
+          "bytes": 48,
+          "sha256": "8daa84ee218857a4ed85edb62988152da2452b0076bde68b1ea20355db628a3d",
+          "snapshot_file": "0060-sofascore-search-erling-haaland-8daa84ee2188.json",
+          "fetched_at_utc": "2026-12-20T10:15:07+00:00"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "name": "wyscout.search",
+      "outcome": "gap",
+      "upstream_status": "auth_required",
+      "error_code": "missing_credentials",
+      "message": "缺少 Wyscout 授权凭证。"
+    },
+    {
+      "name": "sofascore.search",
+      "outcome": "gap",
+      "upstream_status": "error",
+      "error_code": "blocked_or_forbidden",
+      "message": "HTTP 403：数据源拒绝访问（可能是反爬/令牌/地域限制）。"
+    }
+  ],
+  "limitations": [
+    "这只是一次时点联调，不代表全历史、全联赛、全指标覆盖。",
+    "懂球帝、直播吧、Sofascore 是第三方公开网页/接口，不是足球管理机构官方数据；Wyscout 数据必须由合法授权账号取得。",
+    "原始证据快照仅在 --out-dir/snapshots 下；本摘要不包含授权头、Cookie 或环境变量。",
+    "Wyscout auth_required 表示未发起请求；Sofascore 403/429 表示本次被拒绝，两者都没有用合成数据补齐。"
+  ]
+}

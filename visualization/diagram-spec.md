@@ -1,6 +1,6 @@
 # 逻辑图规范
 
-版本：3.0.0。逻辑图用于把评估推理、概率定位、时序、转型路径与环境诊断画成可检验结构。优先 Mermaid 或 Graphviz DOT；无渲染器时交付源码/JSON/ASCII，不伪造位图。JSON 包装须符合 [visualization.schema.json](schemas/visualization.schema.json)。
+版本：3.1.0。逻辑图用于把评估推理、概率定位、时序、转型路径与环境诊断画成可检验结构。优先 Mermaid 或 Graphviz DOT；无渲染器时交付源码/JSON/ASCII，不伪造位图。JSON 包装须符合 [visualization.schema.json](schemas/visualization.schema.json)。
 
 ## 1. 通用规则
 
@@ -132,7 +132,7 @@ Graphviz 字体按平台可用字体替换，不要求特定中文字体已安�
 
 ```json
 {
-  "schema_version": "3.0.0",
+  "schema_version": "3.1.0",
   "figure_id": "ablation-tree-demo",
   "figure_type": "diagram",
   "diagram_type": "ablation_decision_tree",
@@ -141,7 +141,7 @@ Graphviz 字体按平台可用字体替换，不要求特定中文字体已安�
   "source": "flowchart TD\n    A[\"输入\"] --> B[\"结论\"]",
   "provenance": {
     "type": "conceptual",
-    "data_sources": ["player-ablation-evaluator v3.0.0"],
+    "data_sources": ["player-ablation-evaluator v3.1.0"],
     "evidence_grade": "D",
     "description": "分析流程示意，不含实证数据"
   },
@@ -168,4 +168,3 @@ python visualization/scripts/render_diagram.py my-graph.dot -o out/graph.dot
 - [ ] 所有分支（尤其证据不足、反例、未达标）存在。
 - [ ] 图内数字可追溯，概率标注是否校准；未用节点外观造假精确性。
 - [ ] 源码通过脚本基本校验；有渲染器时实际解析/渲染检查通过；无渲染器时已说明只是源码交付。
-

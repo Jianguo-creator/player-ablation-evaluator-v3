@@ -9,7 +9,7 @@
   ],
   "$defs": {
     "schemaVersion": {
-      "const": "3.0.0"
+      "const": "3.1.0"
     },
     "figureId": {
       "type": "string",
@@ -252,4 +252,3 @@
     }
   }
 }
-

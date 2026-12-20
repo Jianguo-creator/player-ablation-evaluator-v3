@@ -1,5 +1,5 @@
 {
-  "schema_version": "3.0.0",
+  "schema_version": "3.1.0",
   "figure_id": "heatmap-conceptual-left-halfspace",
   "figure_type": "heatmap",
   "title": "概念热区｜左半空间接球倾向（非真实数据）",

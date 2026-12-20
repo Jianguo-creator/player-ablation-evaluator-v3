@@ -1,5 +1,5 @@
 {
-  "schema_version": "3.0.0",
+  "schema_version": "3.1.0",
   "figure_id": "heatmap-example-synthetic-left-halfspace",
   "figure_type": "heatmap",
   "title": "合成演示｜左半空间接球推进热区（非真实数据）",

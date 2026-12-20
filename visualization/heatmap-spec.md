@@ -1,6 +1,6 @@
 # 热图规范
 
-版本：3.0.0。**没有可追溯坐标，就没有真实热图。** 本规范定义数据、坐标、样本、密度、色标、证据、限定条件与自动水印。机器可校验结构见 [visualization.schema.json](schemas/visualization.schema.json)。
+版本：3.1.0。**没有可追溯坐标，就没有真实热图。** 本规范定义数据、坐标、样本、密度、色标、证据、限定条件与自动水印。机器可校验结构见 [visualization.schema.json](schemas/visualization.schema.json)。
 
 ## 1. 数据源与三种模式
 
@@ -76,7 +76,7 @@
 
 | 字段 | 必需 | 说明 |
 |---|---|---|
-| `schema_version` / `figure_id` / `figure_type` / `title` | 是 | 版本 `3.0.0`；唯一 ID；`heatmap`；标题 |
+| `schema_version` / `figure_id` / `figure_type` / `title` | 是 | 版本 `3.1.0`；唯一 ID；`heatmap`；标题 |
 | `subtitle` | 否 | 副标题/补充语境 |
 | `provenance` | 是 | `type`, `data_sources[]`, `evidence_grade`, `description` |
 | `pitch` | 是 | 固定 105×68 m、左下原点、进攻方向 |
@@ -102,4 +102,3 @@ python visualization/scripts/render_heatmap.py CONCEPT.json --allow-conceptual -
 - 输出格式由 `-o` 扩展名 `.png`/`.svg` 决定；无 `-o` 默认从 `figure_id` 生成 PNG（当前目录或指定 `--output-dir`）。缺少 matplotlib/numpy 时以退出码 3 报告依赖错误，不写伪图。
 - 参数/规格/无坐标错误退出码 2；I/O 或渲染失败非零并输出可诊断错误。脚本不向网络发送数据。
 - 真实 observed 图中绝不出现“合成/概念/非真实”水印；synthetic_demo 与 conceptual 一定出现相应水印，即使 JSON 未填 `watermark`。
-

@@ -43,7 +43,7 @@
 
 ```json
 {
-  "schema_version": "3.0.0",
+  "schema_version": "3.1.0",
   "figure_id": "player-role-event-map",
   "figure_type": "heatmap",
   "title": "【待填：标题】",
@@ -77,4 +77,3 @@
 ```
 
 > 骨架中的 `n_events=0` 表示尚未提供数据，不能直接用于真实热图；填入实际点集并满足 `sample.n_events == len(points)` 后，才通过脚本的结构检查。真实数据还必须经人工核对来源与口径。
-

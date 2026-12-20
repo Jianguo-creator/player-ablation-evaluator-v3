@@ -57,3 +57,9 @@ python visualization/scripts/render_diagram.py visualization/examples/diagram-ex
 3. 按 `validation/validation-protocol.md` 预注册回测与证伪标准，保留原始记录。
 4. 使用 `SKILL.md` 主流程生成评估，并对 `checklists/quality-checklist.md` 逐项自查。
 
+## v3.1 真实数据采集与联调摘要
+
+- 四个真实采集入口位于 `sources/`，命令示例与各源实测边界见根目录 `README.md` 的“真实数据采集快速开始”。
+- 2026-12-20 的真实联调脱敏摘要保存在 `validation/live-runs/2026-12-20/summary.json`；其中 `snapshots/` 原始响应不提交。摘要只证明当时取到了哪些字段与缺口，不是球员评估结论。
+- 离线测试中的 HTTP 夹具与 `visualization/examples/` 中的合成/概念图表仍只用于契约与可视化演示，**不能进入真实球员报告充当证据**。
+- 使用真实数据前先读 `evidence.status`、`coverage`、`limitations`；Wyscout 需授权，Sofascore 可能返回 403；未取到的指标写缺口，不补零、不伪造。

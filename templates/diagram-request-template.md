@@ -26,7 +26,7 @@
 
 ```json
 {
-  "schema_version": "3.0.0",
+  "schema_version": "3.1.0",
   "figure_id": "ablation-decision-tree",
   "figure_type": "diagram",
   "diagram_type": "ablation_decision_tree",
@@ -35,7 +35,7 @@
   "source": "flowchart TD\n  A[\"输入\"] --> B[\"结论\"]",
   "provenance": {
     "type": "conceptual",
-    "data_sources": ["分析协议 v3.0.0"],
+    "data_sources": ["分析协议 v3.1.0"],
     "evidence_grade": "D",
     "description": "流程示意，不含实证数据"
   },
@@ -50,4 +50,3 @@
 - [ ] DOT 以 `graph`/`digraph` 声明，括号和引号配对，节点/边标签已转义？
 - [ ] 图中数字与正文一致且可追溯？没有用节点大小/颜色悄悄表示未说明的统计量？
 - [ ] 若没有渲染环境，是否交付 Mermaid/DOT 源码、JSON 包装或 ASCII 降级，并标注“示意”？
-
