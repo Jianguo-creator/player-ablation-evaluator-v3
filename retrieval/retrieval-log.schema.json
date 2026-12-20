@@ -1,0 +1,582 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Jianguo-creator/player-ablation-evaluator-v3/blob/main/retrieval/retrieval-log.schema.json",
+  "title": "Player Ablation Retrieval Log v3.1.2",
+  "description": "审计日志：记录每次检索的时间、来源、脱敏查询、字段、样本、覆盖率、失败原因与降级。禁止记录凭据原文、token、Cookie、私钥或含签名参数的完整URL。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "log_id",
+    "created_at",
+    "player_context",
+    "entries",
+    "redaction"
+  ],
+  "$defs": {
+    "nonEmpty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "nullableNonNegInt": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "nullableRate": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "nullableGrade": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        null
+      ]
+    },
+    "sourceId": {
+      "enum": [
+        "dongqiudi",
+        "zhibo8",
+        "csl_official",
+        "opta",
+        "statsbomb",
+        "stats_perform",
+        "sportmonks",
+        "wyscout",
+        "sofascore",
+        "footystats",
+        "manual_observation_l3"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "description": "来源快照；base_url 只保留脱敏后的根地址，不含查询参数或用户信息。",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "layer",
+        "base_url"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/sourceId"
+        },
+        "layer": {
+          "enum": [
+            "L0",
+            "L1",
+            "L2",
+            "L3"
+          ]
+        },
+        "base_url": {
+          "type": "string",
+          "pattern": "^https?://[^\\s?#@]+(?:/[^\\s?#@]*)?$"
+        },
+        "adapter_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        }
+      }
+    },
+    "query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "endpoint_template",
+        "params",
+        "fields"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "GET",
+            "POST",
+            "HEAD",
+            "LOCAL"
+          ]
+        },
+        "endpoint_template": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^?#@\\s]+$"
+        },
+        "params": {
+          "type": "object",
+          "maxProperties": 32,
+          "description": "仅脱敏后的查询参数：球员/赛事/赛季/字段/时间窗等。不得放 headers、token、Cookie、session、密码、密钥。",
+          "propertyNames": {
+            "not": {
+              "pattern": "[tT][oO][kK][eE][nN]|[pP][aA][sS][sS][wW][oO][rR][dD]|[pP][aA][sS][sS][wW][dD]|[sS][eE][cC][rR][eE][tT]|[aA][uU][tT][hH][oO][rR][iI][zZ][aA][tT][iI][oO][nN]|[cC][oO][oO][kK][iI][eE]|[sS][eE][sS][sS][iI][oO][nN]|[aA][pP][iI][_-]?[kK][eE][yY]|[pP][rR][iI][vV][aA][tT][eE][_-]?[kK][eE][yY]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[aA][cC][cC][eE][sS][sS][_-]?[kK][eE][yY]"
+            }
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.\\-]{1,96}$"
+          }
+        },
+        "requested_url_redacted": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1024,
+          "pattern": "^https?://[^\\s?#@]+(?:/[^\\s?#@]*)?$"
+        }
+      }
+    },
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sample_matches",
+        "sample_minutes",
+        "expected_count",
+        "non_null_count"
+      ],
+      "properties": {
+        "sample_matches": {
+          "$ref": "#/$defs/nullableNonNegInt"
+        },
+        "sample_minutes": {
+          "$ref": "#/$defs/nullableNonNegInt"
+        },
+        "expected_count": {
+          "$ref": "#/$defs/nullableNonNegInt"
+        },
+        "non_null_count": {
+          "$ref": "#/$defs/nullableNonNegInt"
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "returned_fields",
+        "records_returned",
+        "sample",
+        "coverage_rate",
+        "evidence_grade",
+        "value_status"
+      ],
+      "properties": {
+        "returned_fields": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 96
+          }
+        },
+        "records_returned": {
+          "$ref": "#/$defs/nullableNonNegInt"
+        },
+        "sample": {
+          "$ref": "#/$defs/sample"
+        },
+        "coverage_rate": {
+          "$ref": "#/$defs/nullableRate"
+        },
+        "evidence_grade": {
+          "$ref": "#/$defs/nullableGrade"
+        },
+        "value_status": {
+          "enum": [
+            "observed_value",
+            "observed_zero",
+            "covered_null",
+            "not_covered",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "response_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "attempt",
+        "max_attempts"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "success",
+            "partial",
+            "http_error",
+            "network_error",
+            "auth_required",
+            "blocked_or_forbidden",
+            "rate_limited",
+            "schema_changed",
+            "not_covered",
+            "not_open",
+            "not_collected",
+            "definition_mismatch",
+            "skipped",
+            "not_found"
+          ]
+        },
+        "http_status": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 100,
+          "maximum": 599
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "failure_code": {
+          "enum": [
+            "api_failed",
+            "timeout",
+            "auth_required",
+            "blocked_or_forbidden",
+            "rate_limited",
+            "schema_changed",
+            "field_not_open",
+            "field_not_collected",
+            "definition_mismatch",
+            "source_not_covered",
+            "no_eligible_exposure",
+            "expected_count_unknown",
+            "coordinates_not_available",
+            "not_attempted",
+            "identity_not_found",
+            "identity_ambiguous",
+            "field_not_published",
+            null
+          ]
+        },
+        "failure_message": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 512
+        },
+        "retryable": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "retry_after_seconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "duration_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "retry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempt_index",
+        "backoff_seconds",
+        "reason"
+      ],
+      "properties": {
+        "attempt_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9
+        },
+        "backoff_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmpty"
+        }
+      }
+    },
+    "cache": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hit",
+        "cache_key_fingerprint",
+        "ttl_seconds"
+      ],
+      "properties": {
+        "hit": {
+          "type": "boolean"
+        },
+        "cache_key_fingerprint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{16,64}$"
+        },
+        "ttl_seconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "triggered",
+        "from_source",
+        "to_source",
+        "reason"
+      ],
+      "properties": {
+        "triggered": {
+          "type": "boolean"
+        },
+        "from_source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sourceId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "to_source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sourceId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "timestamp",
+        "template_id",
+        "operation",
+        "source",
+        "request",
+        "outcome",
+        "response",
+        "redactions_applied"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{1,63}$"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "template_id": {
+          "type": "string",
+          "pattern": "^T(0[1-9]|10)$"
+        },
+        "operation": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{2,63}$"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "request": {
+          "$ref": "#/$defs/query"
+        },
+        "outcome": {
+          "$ref": "#/$defs/outcome"
+        },
+        "response": {
+          "$ref": "#/$defs/response"
+        },
+        "cache": {
+          "$ref": "#/$defs/cache"
+        },
+        "retry": {
+          "$ref": "#/$defs/retry"
+        },
+        "fallback": {
+          "$ref": "#/$defs/fallback"
+        },
+        "redactions_applied": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.\\[\\]-]{1,96}$"
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "3.1.2"
+    },
+    "log_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{5,127}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "player_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "player",
+        "player_id",
+        "season",
+        "competition"
+      ],
+      "properties": {
+        "player": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "player_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "season": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 32
+        },
+        "competition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "redaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applied",
+        "policy_version",
+        "removed_fields"
+      ],
+      "properties": {
+        "applied": {
+          "const": true
+        },
+        "policy_version": {
+          "const": "3.1.2"
+        },
+        "removed_fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.\\[\\]-]{1,96}$"
+          }
+        }
+      }
+    }
+  }
+}

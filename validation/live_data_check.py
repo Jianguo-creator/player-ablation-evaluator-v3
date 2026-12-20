@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""四源实时数据联调（v3.1.0）。
+"""四源实时数据联调（v3.1.2）。
 
 只调用真实上游并保存实际响应，不携带样例、不补零、不估算。脚本把结果区分为：
 
@@ -286,7 +286,7 @@ def run_check(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="player-ablation-evaluator v3.1.0 四源实时数据联调")
+    parser = argparse.ArgumentParser(description="player-ablation-evaluator v3.1.2 四源实时数据联调")
     parser.add_argument("--season-id", default="27502", help="懂球帝赛季 ID（默认 27502；以 competitions 列表为准）")
     parser.add_argument(
         "--match-date",

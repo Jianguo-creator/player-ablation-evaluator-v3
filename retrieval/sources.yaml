@@ -1,0 +1,531 @@
+schema_version: "3.1.2"
+registry_notes:
+  field_semantics: "fields 是适配器允许产出的规范字段契约，不表示当前已抓取、已授权或每个球员/赛事都有值；必须用真实响应验收后才能绑定。"
+  rate_limit_basis: "模块侧保守预算，不是供应商公开配额；合同、响应头或实时配额更严格时取更严格者。"
+  evidence_semantics: "A=L0/L1可验证事件或追踪；B=L2聚合；C=单一媒体/观察或未验证原始坐标；D=推测/类比。"
+  raw_credentials: "任何凭据只能来自密钥管理或环境变量，不写入本文件、日志、示例或缓存值。"
+  derived_fields: "shot_conversion_rate 是派生字段：只有在同一来源、同一球员/赛季/赛事/出场口径下能同时取得可核对的 goals 与 shots 时才可计算并保留分子/分母；0射门记未定义，不用射正率或0%替代。未取得完整分子/分母时按缺失处理。"
+
+sources:
+  - id: "dongqiudi"
+    name: "懂球帝"
+    layer: "L2"
+    base_url: "https://www.dongqiudi.com"
+    auth_type: "none"
+    rate_limit:
+      requests_per_minute: 12
+      max_concurrency: 1
+      burst: 2
+    coverage: "公开目录内实际出现的足球赛事、赛季与球员榜单；不同赛事、榜单的字段集合不一致，不承诺全覆盖。"
+    fields:
+      - player_profile
+      - appearances
+      - minutes_played
+      - goals
+      - assists
+      - shots
+      - shot_conversion_rate
+      - shots_on_target
+      - key_passes
+      - cards
+      - lineups
+      - match_stats
+      - match_results
+      - schedule
+      - standings
+    field_language: "中文"
+    update_frequency: "比赛日、轮次或榜单更新后；无固定时延保证，以响应时间与页面/榜单更新标记为准。"
+    reliability_notes: "消费级聚合统计。字段完整时可用作B级证据；统计口径可能与官方报告不一致，不能自动当作官方或Opta口径。"
+    known_gaps: "逐帧事件流不开放；高阶跑动、追踪、xG/xA、受压出球、传球网络中心性等字段覆盖不稳定或不可得；榜单类型按赛事和赛季变化，不保证历史完整。"
+    evidence_grade_default: "B"
+    evidence_grade_range: ["B"]
+    evidence_grade_notes: "公开网页数据最高B；若取得官方背书的原始技术报告并核实口径，才由对应官方源按A处理，不因转载而升为A。"
+    legal_or_tos_notes: "仅经公开允许的页面/接口按站点条款与robots约束访问；禁止绕过登录、验证码或访问控制；公开可读不等于可任意转载，报告只保留必要事实与来源。"
+    adapter_status: "现有 v3.1.2 采集器可处理榜单/赛程/比赛等公开数据，但绑定仍以真实响应ok=true为准。"
+
+  - id: "zhibo8"
+    name: "直播吧"
+    layer: "L2"
+    base_url: "https://www.zhibo8.com"
+    auth_type: "none"
+    rate_limit:
+      requests_per_minute: 6
+      max_concurrency: 1
+      burst: 2
+    coverage: "公开足球赛程、比分与页面列出的赛事内容；赛事、赛季和统计项不固定。"
+    fields:
+      - schedule
+      - match_results
+      - score
+      - match_status
+      - match_events
+      - match_stats
+      - shots
+      - shots_on_target
+      - possession
+      - corners
+      - fouls
+      - offsides
+      - cards
+      - news_article
+    field_language: "中文"
+    update_frequency: "赛前赛程、比赛期间比分/事件、赛后新闻或技术统计；页面刷新时间不固定。"
+    reliability_notes: "消费级聚合平台。结构化实时比分/事件/技术统计可用作B级但权威性有限；纯新闻、单方观察或编辑文字只按C级，不能包装成专业事件数据。"
+    known_gaps: "未接入Opta/Stats Perform标准接口；高级跑动、追踪、坐标、xG/xA、逐帧事件流与稳定历史覆盖均不保证；页面文字时间线不等同于结构化事件流。"
+    evidence_grade_default: "B"
+    evidence_grade_range: ["B", "C"]
+    evidence_grade_by_content:
+      structured_match_data: "B"
+      editorial_or_observation: "C"
+    evidence_grade_notes: "默认按B/C理解：只有页面明确给出结构化技术统计或状态数据才取B；新闻、评论和人工叙述取C，最高不超B。"
+    legal_or_tos_notes: "遵守站点条款、robots与访问频率；不得绕过反爬、验证码或登录；新闻正文只做必要摘录和来源记录，不整站复制。"
+    adapter_status: "现有 v3.1.2 采集器实现赛程、新闻列表与文章；事件/技术统计规范化解析尚未实测，字段绑定前必须验收。"
+
+  - id: "csl_official"
+    name: "中超联赛官方"
+    layer: "L0"
+    base_url: "https://www.csl-china.com"
+    auth_type: "none"
+    rate_limit:
+      requests_per_minute: 6
+      max_concurrency: 1
+      burst: 1
+    coverage: "中超官方公开赛程、赛果、名单、技术报告或官方数据发布；仅限官方实际公开的赛事、赛季与字段。"
+    fields:
+      - player_profile
+      - appearances
+      - minutes_played
+      - goals
+      - assists
+      - shots
+      - shot_conversion_rate
+      - shots_on_target
+      - key_passes
+      - cards
+      - lineups
+      - match_events
+      - match_stats
+      - schedule
+      - standings
+      - match_results
+      - match_reports
+    field_language: "中文"
+    update_frequency: "官方赛程/赛果发布、赛后技术报告或官方数据更新时；以官方页面时间为准。"
+    reliability_notes: "官方一手发布，L0；只有字段定义、统计范围与报告版本可核验时才可判A。官方摘要若未说明口径或为二次整理，最高B。"
+    known_gaps: "公开网页不一定提供完整事件级或追踪字段；高阶跑动、坐标、xG/xA和传球网络中心性等仅当官方报告/接口明确给出才可取；不预设有历史全量。"
+    evidence_grade_default: "A"
+    evidence_grade_range: ["A", "B"]
+    evidence_grade_notes: "官方原始事件/技术报告且口径可验证为A；仅汇总摘要或口径不完整降为B，不得仅因域名官方而判A。"
+    legal_or_tos_notes: "优先使用官方公开页面与获授权API；不绕过登录或付费墙；引用需标注报告名称、发布日期、版本与链接；图片/报告版权归官方。"
+    adapter_status: "设计登记；通用采集器未实现中超官方专用适配器。"
+
+  - id: "opta"
+    name: "Opta（Stats Perform）"
+    layer: "L1"
+    base_url: "https://www.statsperform.com"
+    auth_type: "api_key"
+    rate_limit:
+      requests_per_minute: 60
+      max_concurrency: 2
+      burst: 5
+    coverage: "按客户合同与授权产品确定的联赛、赛事、赛季和事件/追踪数据；不在本文件中假定已购覆盖。"
+    fields:
+      - player_profile
+      - appearances
+      - minutes_played
+      - goals
+      - assists
+      - shots
+      - shots_on_target
+      - progressive_passes
+      - line_breaking_passes
+      - key_passes
+      - pressured_exits
+      - pass_network_centrality
+      - progressive_carries
+      - progressive_carry_distance
+      - carry_distance
+      - take_ons_won
+      - xg
+      - touches_in_box
+      - shot_conversion_rate
+      - off_ball_box_arrivals
+      - xa
+      - big_chances_created
+      - tackle_success_rate
+      - interceptions
+      - ball_recoveries
+      - duel_success_rate
+      - clearances
+      - positional_discipline
+      - distance_covered
+      - sprints
+      - total_duels
+      - explosive_bursts
+      - fullback_advance_freedom
+      - shooting_authority
+      - touch_share
+      - dedicated_dm_present
+      - back_three_usage
+      - inverted_fullback_role
+      - cards
+      - lineups
+      - match_stats
+      - match_events
+      - match_results
+      - coordinates
+      - schedule
+      - standings
+    field_language: "英文"
+    update_frequency: "依合同产品与数据层级（事件/追踪/汇总）而异；实时或赛后时延以合同为准。"
+    reliability_notes: "L1专业事件/追踪数据，字段定义、事件模型和坐标可用时判A；模型衍生指标（如xG）须记录模型版本与定义，不能脱离口径作绝对真值。"
+    known_gaps: "未订阅的联赛/赛季/追踪层、受限字段或历史断档；是否含完整跑动/冲刺取决于合同产品；本模块未验证本机凭据或字段映射。"
+    evidence_grade_default: "A"
+    evidence_grade_range: ["A", "B"]
+    legal_or_tos_notes: "必须使用有效商业授权与密钥管理；不得共享或记录密钥、转售或超合同使用；遵守供应商字段命名、展示和数据保留条款。"
+    adapter_status: "目标字段契约，待授权后用真实响应验收。"
+
+  - id: "statsbomb"
+    name: "StatsBomb"
+    layer: "L1"
+    base_url: "https://www.statsbomb.com"
+    auth_type: "api_key"
+    rate_limit:
+      requests_per_minute: 30
+      max_concurrency: 1
+      burst: 3
+    coverage: "按StatsBomb开放数据或商业授权产品确定的赛事、赛季；开放数据与商业数据覆盖不同，不假定所有联赛全量。"
+    fields:
+      - player_profile
+      - appearances
+      - minutes_played
+      - goals
+      - assists
+      - shots
+      - shots_on_target
+      - progressive_passes
+      - line_breaking_passes
+      - key_passes
+      - pressured_exits
+      - pass_network_centrality
+      - progressive_carries
+      - progressive_carry_distance
+      - carry_distance
+      - take_ons_won
+      - xg
+      - touches_in_box
+      - shot_conversion_rate
+      - off_ball_box_arrivals
+      - xa
+      - big_chances_created
+      - tackle_success_rate
+      - interceptions
+      - ball_recoveries
+      - duel_success_rate
+      - clearances
+      - positional_discipline
+      - total_duels
+      - fullback_advance_freedom
+      - shooting_authority
+      - touch_share
+      - dedicated_dm_present
+      - back_three_usage
+      - inverted_fullback_role
+      - cards
+      - lineups
+      - match_stats
+      - match_events
+      - match_results
+      - coordinates
+      - schedule
+      - standings
+    field_language: "英文"
+    update_frequency: "开放数据按发布批次；商业产品按合同；以事件版本和抓取时间记录。"
+    reliability_notes: "L1事件数据，事件覆盖、坐标与口径可核验时判A；StatsBomb 360的可见位置帧不是连续GPS追踪，不能据此伪造全程跑动/冲刺。"
+    known_gaps: "不默认提供连续追踪级distance_covered、sprints、explosive_bursts；商业覆盖、历史完整度与360可用性按授权；传球线/压力定义需按数据版本核验。"
+    evidence_grade_default: "A"
+    evidence_grade_range: ["A", "B"]
+    legal_or_tos_notes: "遵守开放数据许可或商业合同；记录数据版本和许可；不得将商业数据写入公开缓存或再分发；API密钥不入日志。"
+    adapter_status: "目标字段契约，待绑定真实产品。"
+
+  - id: "stats_perform"
+    name: "Stats Perform / Opta 数据服务"
+    layer: "L1"
+    base_url: "https://www.statsperform.com"
+    auth_type: "oauth"
+    rate_limit:
+      requests_per_minute: 60
+      max_concurrency: 2
+      burst: 5
+    coverage: "授权合同内的赛事、赛季、事件/追踪与报告；不把Opta品牌等同于本账户已购全部产品。"
+    fields:
+      - player_profile
+      - appearances
+      - minutes_played
+      - goals
+      - assists
+      - shots
+      - shots_on_target
+      - progressive_passes
+      - line_breaking_passes
+      - key_passes
+      - pressured_exits
+      - pass_network_centrality
+      - progressive_carries
+      - progressive_carry_distance
+      - carry_distance
+      - take_ons_won
+      - xg
+      - touches_in_box
+      - shot_conversion_rate
+      - off_ball_box_arrivals
+      - xa
+      - big_chances_created
+      - tackle_success_rate
+      - interceptions
+      - ball_recoveries
+      - duel_success_rate
+      - clearances
+      - positional_discipline
+      - distance_covered
+      - sprints
+      - total_duels
+      - explosive_bursts
+      - fullback_advance_freedom
+      - shooting_authority
+      - touch_share
+      - dedicated_dm_present
+      - back_three_usage
+      - inverted_fullback_role
+      - cards
+      - lineups
+      - match_stats
+      - match_events
+      - match_results
+      - coordinates
+      - schedule
+      - standings
+    field_language: "英文"
+    update_frequency: "按授权产品、事件/追踪级别与合同时延；记录接收时间与数据版本。"
+    reliability_notes: "L1事件或追踪数据，定义和口径核验通过后判A；追踪层、模型指标与汇总产品要分别核验，不混为同一等级。"
+    known_gaps: "覆盖与字段受合同限制；追踪层和完整历史可能需另购；账号令牌失效、配额或schema变化都可能导致缺口；本模块未验证接口。"
+    evidence_grade_default: "A"
+    evidence_grade_range: ["A", "B"]
+    legal_or_tos_notes: "OAuth令牌、刷新令牌与客户端密钥不写入日志或缓存值；只访问授权范围；遵守最小保留与合同规定的展示/转授权限制。"
+    adapter_status: "目标字段契约，待授权后用真实响应验收。"
+
+  - id: "sportmonks"
+    name: "Sportmonks"
+    layer: "L1"
+    base_url: "https://www.sportmonks.com"
+    auth_type: "api_key"
+    rate_limit:
+      requests_per_minute: 30
+      max_concurrency: 1
+      burst: 3
+    coverage: "按套餐确定的赛事、赛季、事件与技术统计覆盖；免费/付费档位、历史与高级统计范围不同。"
+    fields:
+      - player_profile
+      - appearances
+      - minutes_played
+      - goals
+      - assists
+      - shots
+      - shots_on_target
+      - shot_conversion_rate
+      - key_passes
+      - xg
+      - xa
+      - touches_in_box
+      - tackle_success_rate
+      - interceptions
+      - clearances
+      - duel_success_rate
+      - total_duels
+      - ball_recoveries
+      - take_ons_won
+      - cards
+      - lineups
+      - match_events
+      - match_stats
+      - schedule
+      - standings
+      - match_results
+    field_language: "英文"
+    update_frequency: "依套餐与端点（实时/赛后/赛季汇总）；以响应时间戳为准。"
+    reliability_notes: "L1事件/统计数据，字段定义、事件覆盖和口径可核验时判A；若仅提供二手汇总或定义缺失，降为B。"
+    known_gaps: "高级追踪、完整渐进传球/带球、连续跑动和部分体系字段不保证；未在目标套餐中的字段一律gap，不能凭供应商名称推断可得。"
+    evidence_grade_default: "A"
+    evidence_grade_range: ["A", "B"]
+    legal_or_tos_notes: "使用单账户有效API key并遵守套餐范围与速率；不抓取、绕过或规避配额；不记录密钥或带密钥的真实请求URL。"
+    adapter_status: "目标字段契约，待授权验收。"
+
+  - id: "wyscout"
+    name: "Wyscout"
+    layer: "L1"
+    base_url: "https://wyscout.com"
+    auth_type: "oauth"
+    rate_limit:
+      requests_per_minute: 20
+      max_concurrency: 1
+      burst: 3
+    coverage: "按Wyscout订阅和平台实际提供的联赛、赛事、赛季；高级统计与原始事件的可得性随产品/区域变化。"
+    fields:
+      - player_profile
+      - appearances
+      - minutes_played
+      - goals
+      - assists
+      - shots
+      - shots_on_target
+      - progressive_passes
+      - line_breaking_passes
+      - key_passes
+      - pressured_exits
+      - pass_network_centrality
+      - progressive_carries
+      - progressive_carry_distance
+      - carry_distance
+      - take_ons_won
+      - xg
+      - touches_in_box
+      - shot_conversion_rate
+      - off_ball_box_arrivals
+      - xa
+      - big_chances_created
+      - tackle_success_rate
+      - interceptions
+      - ball_recoveries
+      - duel_success_rate
+      - clearances
+      - positional_discipline
+      - total_duels
+      - shooting_authority
+      - touch_share
+      - cards
+      - lineups
+      - match_events
+      - match_stats
+      - match_results
+      - coordinates
+    field_language: "英文"
+    update_frequency: "赛季/比赛数据由平台更新；以接口更新标记和接收时间为准。"
+    reliability_notes: "L1专业事件/统计数据；只有从已核验原始事件或明确供应商口径计算出的字段才可给A；Wyscout自定义指标须记录指标版本，未核验的聚合值最高B。"
+    known_gaps: "无连续GPS追踪，不默认distance_covered、sprints、explosive_bursts；不同联赛的统计完整度、定位球口径和高级指标版本可能不同；现有 v3.1.2 采集器主要支持搜索、球员、原始高级统计、比赛、生涯/转会/阵容等特定端点，规范字段绑定未实测。"
+    evidence_grade_default: "B"
+    evidence_grade_range: ["A", "B"]
+    evidence_grade_notes: "本机现有 v3.1.2 契约未以真实凭据验收，最高按B；未来对具体字段完成事件定义与口径核验后可升A。"
+    legal_or_tos_notes: "遵守Wyscout订阅条款、访问频率和数据使用限制；会话/OAuth凭据不得进入日志、缓存或示例；不规避地域或权限限制。"
+    adapter_status: "现有 v3.1.2 采集器有 Wyscout 部分端点；本机缺凭据，advanced-stats等未实测，因此本登记只作目标契约。"
+
+  - id: "sofascore"
+    name: "SofaScore"
+    layer: "L2"
+    base_url: "https://www.sofascore.com"
+    auth_type: "none"
+    rate_limit:
+      requests_per_minute: 6
+      max_concurrency: 1
+      burst: 1
+    coverage: "平台公开页面与接口实际可访问的赛事、赛季、球员统计与热图；可用性随反爬策略、地区和页面变化。"
+    fields:
+      - player_profile
+      - appearances
+      - minutes_played
+      - goals
+      - assists
+      - shots
+      - shots_on_target
+      - key_passes
+      - xg
+      - xa
+      - big_chances_created
+      - touches_in_box
+      - shot_conversion_rate
+      - tackle_success_rate
+      - interceptions
+      - clearances
+      - duel_success_rate
+      - total_duels
+      - ball_recoveries
+      - take_ons_won
+      - shooting_authority
+      - touch_share
+      - cards
+      - lineups
+      - match_events
+      - match_stats
+      - match_results
+      - player_heatmap_raw
+      - coordinates
+    field_language: "英文"
+    update_frequency: "比赛期间实时更新、赛后汇总；平台可随时调整页面/接口，无稳定保证。"
+    reliability_notes: "消费级聚合平台，默认B；原始热图/坐标在坐标系统、样本量和事件定义未核验前最高C，不得直接当追踪跑动。"
+    known_gaps: "现有v3.1实测请求返回HTTP 403，处于blocked_or_forbidden，不能当作0或成功源；逐帧事件流、高阶跑动/追踪、受压出球、传球网络中心性等不保证；页面字段名与口径可能变化。"
+    evidence_grade_default: "B"
+    evidence_grade_range: ["B", "C"]
+    evidence_grade_notes: "结构化赛季统计且字段完整为B；未核验的原始热图坐标、看图转述或媒体文字最高C。"
+    legal_or_tos_notes: "遵守站点条款与robots；遇到403/验证码即记录blocked_or_forbidden，不绕过、不换IP规避、不使用泄露会话；不把受限抓取包装成官方数据。"
+    adapter_status: "现有 v3.1.2 采集器有 Sofascore 端点实现，但本机实测HTTP 403；默认不可用，仅登记为零数据也未取得的示例缺口。"
+
+  - id: "footystats"
+    name: "FootyStats"
+    layer: "L2"
+    base_url: "https://footystats.org"
+    auth_type: "api_key"
+    rate_limit:
+      requests_per_minute: 6
+      max_concurrency: 1
+      burst: 1
+    coverage: "按公开页面或API套餐提供的联赛、赛季和球队/球员汇总统计；不同接口层级覆盖不同。"
+    fields:
+      - player_profile
+      - appearances
+      - minutes_played
+      - goals
+      - assists
+      - shots
+      - xg
+      - cards
+      - schedule
+      - standings
+      - match_stats
+      - match_results
+    field_language: "英文"
+    update_frequency: "赛季汇总和比赛后更新；实时性有限，以接口时间戳为准。"
+    reliability_notes: "L2消费级聚合数据，默认B；仅有聚合值，不能声称事件级精度；未列字段不得推断存在。"
+    known_gaps: "逐帧事件、坐标、传球网络、受压出球、高阶防守动作和连续追踪跑动等通常不可得；球员级与球队级字段不可混用。"
+    evidence_grade_default: "B"
+    evidence_grade_range: ["B"]
+    legal_or_tos_notes: "遵守API套餐和署名/转载限制；API key不入日志；不得绕过配额或抓取付费内容。"
+    adapter_status: "设计登记，未实现专用采集适配器。"
+
+  - id: "manual_observation_l3"
+    name: "人工观察与媒体报道记录"
+    layer: "L3"
+    base_url: "https://example.invalid/manual-observation"
+    auth_type: "none"
+    rate_limit:
+      requests_per_minute: 0
+      max_concurrency: 0
+      burst: 0
+    coverage: "仅限已明确记录日期、赛事、观察对象、记录者/出处的人工观察或媒体报道；不是自动采集源。"
+    fields:
+      - tactical_role_note
+      - media_observation
+      - injury_status
+      - lineup_note
+      - match_reports
+      - fullback_advance_freedom
+      - shooting_authority
+      - dedicated_dm_present
+      - back_three_usage
+      - inverted_fullback_role
+    field_language: "中文"
+    update_frequency: "随人工录入或报道发布；离线输入，不发HTTP请求。"
+    reliability_notes: "L3单一媒体/观察，默认C；仅可作定性背景、角色假设或缺口线索，不能单独支撑核心不可替代性/强因果/高置信数值加权；推测类比属D。"
+    known_gaps: "无系统化分母与完整样本，通常不能计算覆盖率；只能按事件记录，不补造expected_count；主观偏差、转述失真、时效过期和伤病信息隐私风险。"
+    evidence_grade_default: "C"
+    evidence_grade_range: ["C", "D"]
+    legal_or_tos_notes: "仅录入合法取得且允许用于分析的摘录；不留存无关个人信息、隐私医疗细节或未授权全文；区分事实、引述与推测，D级不得提升。"
+    adapter_status: "离线登记占位，无网络适配器（base_url为无效占位域名）。"

@@ -1,6 +1,6 @@
 # 热图规范
 
-版本：3.1.0。**没有可追溯坐标，就没有真实热图。** 本规范定义数据、坐标、样本、密度、色标、证据、限定条件与自动水印。机器可校验结构见 [visualization.schema.json](schemas/visualization.schema.json)。
+版本：3.1.2。**没有可追溯坐标，就没有真实热图。** 本规范定义数据、坐标、样本、密度、色标、证据、限定条件与自动水印。机器可校验结构见 [visualization.schema.json](schemas/visualization.schema.json)。
 
 ## 1. 数据源与三种模式
 
@@ -76,7 +76,7 @@
 
 | 字段 | 必需 | 说明 |
 |---|---|---|
-| `schema_version` / `figure_id` / `figure_type` / `title` | 是 | 版本 `3.1.0`；唯一 ID；`heatmap`；标题 |
+| `schema_version` / `figure_id` / `figure_type` / `title` | 是 | 版本 `3.1.2`；唯一 ID；`heatmap`；标题 |
 | `subtitle` | 否 | 副标题/补充语境 |
 | `provenance` | 是 | `type`, `data_sources[]`, `evidence_grade`, `description` |
 | `pitch` | 是 | 固定 105×68 m、左下原点、进攻方向 |

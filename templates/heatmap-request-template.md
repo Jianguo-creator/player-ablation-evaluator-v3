@@ -43,7 +43,7 @@
 
 ```json
 {
-  "schema_version": "3.1.0",
+  "schema_version": "3.1.2",
   "figure_id": "player-role-event-map",
   "figure_type": "heatmap",
   "title": "【待填：标题】",

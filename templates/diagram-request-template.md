@@ -26,7 +26,7 @@
 
 ```json
 {
-  "schema_version": "3.1.0",
+  "schema_version": "3.1.2",
   "figure_id": "ablation-decision-tree",
   "figure_type": "diagram",
   "diagram_type": "ablation_decision_tree",
@@ -35,7 +35,7 @@
   "source": "flowchart TD\n  A[\"输入\"] --> B[\"结论\"]",
   "provenance": {
     "type": "conceptual",
-    "data_sources": ["分析协议 v3.1.0"],
+    "data_sources": ["分析协议 v3.1.2"],
     "evidence_grade": "D",
     "description": "流程示意，不含实证数据"
   },

@@ -1,6 +1,6 @@
 # 可视化总规范
 
-版本：3.1.0。本规范约束“证据如何进入图表”。图表不能补造数据，不能用精确外观掩盖不确定性。机器可校验的规格见 [visualization.schema.json](schemas/visualization.schema.json)。
+版本：3.1.2。本规范约束“证据如何进入图表”。图表不能补造数据，不能用精确外观掩盖不确定性。机器可校验的规格见 [visualization.schema.json](schemas/visualization.schema.json)。
 
 ## 1. 证据与来源类型
 
@@ -34,7 +34,7 @@
 
 所有 JSON 图表规格顶层含：
 
-`schema_version`（`"3.1.0"`）、`figure_id`（字母/数字开头的稳定标识）、`figure_type`（`heatmap` 或 `diagram`）、`title`、`provenance`、`limitations`。热图还必须有 `pitch`、`sample`、`data`、`kde`、`color`；逻辑图还必须有 `diagram_type`、`source_format`、`source`。
+`schema_version`（`"3.1.2"`）、`figure_id`（字母/数字开头的稳定标识）、`figure_type`（`heatmap` 或 `diagram`）、`title`、`provenance`、`limitations`。热图还必须有 `pitch`、`sample`、`data`、`kde`、`color`；逻辑图还必须有 `diagram_type`、`source_format`、`source`。
 
 ## 4. 视觉编码原则
 

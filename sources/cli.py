@@ -283,7 +283,7 @@ def _run_simple(args: argparse.Namespace, get_env: Callable[[], dict[str, Any]])
         env = get_env()
     except ValueError as exc:
         env = {
-            "schema_version": "3.1.0",
+            "schema_version": "3.1.2",
             "source": args.source,
             "dataset": getattr(args, "action", "unknown"),
             "ok": False,
@@ -622,7 +622,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except OSError as exc:
         # 文件写入、快照目录权限等；不把可能的路径凭证之外的任何环境变量打印出来。
         error = {
-            "schema_version": "3.1.0",
+            "schema_version": "3.1.2",
             "source": args.source,
             "dataset": getattr(args, "action", "unknown"),
             "ok": False,

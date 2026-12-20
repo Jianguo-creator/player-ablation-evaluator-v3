@@ -174,7 +174,7 @@ class FakeSf:
 class BundleTests(unittest.TestCase):
     def test_build_bundle_counts_statuses_and_gaps(self) -> None:
         good = ok_envelope("a", "one", records=[{"id": 1}])
-        bad = {"schema_version": "3.1.0", "source": "b", "dataset": "two", "ok": False, "status": "blocked_or_forbidden", "records": [], "error": {"code": "blocked_or_forbidden"}}
+        bad = {"schema_version": "3.1.2", "source": "b", "dataset": "two", "ok": False, "status": "blocked_or_forbidden", "records": [], "error": {"code": "blocked_or_forbidden"}}
         bundle = build_bundle({"one": good, "two": bad}, gaps=[{"section": "three", "reason": "未请求"}])
         self.assertEqual(bundle["bundle_kind"], "multi_source_raw_collection")
         self.assertEqual([s["section"] for s in bundle["sections"]], ["one", "two"])

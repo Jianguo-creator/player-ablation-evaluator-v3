@@ -20,7 +20,7 @@ node_modules/
 *.pdf
 !visualization/examples/*.png
 !visualization/examples/*.svg
-# v3.1.0 实时联调原始响应：默认不入库，只保留脚本与脱敏摘要
+# 实时联调原始响应（v3.1 起）：默认不入库，只保留脚本与脱敏摘要
 validation/evidence/
 # 采集命令的默认输出与原始证据快照目录
 out/

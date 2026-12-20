@@ -1,7 +1,7 @@
 ---
 name: player-ablation-evaluator
 description: 用消融实验评价足球球员的功能类型、不可替代属性、位置转型可行性、双人共存逻辑、现役类比和体系依赖。当用户要求评价球员属性、比较球员、判断改位置、分析共存、寻找类似球员或解释战术使用时使用。
-version: 3.1.0
+version: 3.1.2
 triggers:
   - 评价球员属性
   - 球员消融
@@ -22,7 +22,7 @@ outputs:
   - limitations
 ---
 
-# 足球球员消融评估器 v3.1.0
+# 足球球员消融评估器 v3.1.2
 
 > 把“他是什么位置的球员”改写成“在什么体系、什么角色、哪些维度不可替代”的可反驳问题。  
 > 本 Skill 是分析协议 + 真实数据采集工具包。v3.1 内置懂球帝、直播吧、Wyscout、Sofascore 四个来源的采集入口；采集到的数据来自第三方平台，不是官方统计，也不保证全量。没有取到真实数据时如实写缺口，不用模型记忆或示例数据充当事实。
@@ -61,7 +61,7 @@ outputs:
 
 开始分析前，用一小段确认：球员、时期、赛事、角色候选、可用数据、要回答的决策问题。若关键输入缺失，先发出最小数据请求；不要用常识或名气填补。输出开头保留“数据边界”框。
 
-### 2.4 v3.1 真实数据采集入口（按需实取）
+### 2.4 v3.1 系列真实数据采集入口（按需实取）
 
 内置采集器位于 `sources/`，命令行入口为 `python -m sources.cli`。默认单请求超时 30 秒，瞬时网络/5xx/429 有上限地重试，并按主机限速；通用选项为 `--timeout`、`--evidence-dir`（保存脱敏响应快照与 SHA-256）和 `--output/-o`（把 JSON 写入文件）。所有命令输出 JSON 信封，成功为 `ok + records/data + evidence`，失败为 `ok=false + status + error + limitations`，进程退出码非 0；**绝不把失败或空响应包装成数据**。
 
@@ -75,6 +75,17 @@ outputs:
 **操作顺序**：① 用户已给真实数据 → 直接校验口径并引用；② 缺少关键数据 → 运行对应 CLI 并把 JSON 保存到工作目录（建议 `--evidence-dir` 保存脱敏原始响应），检查 `evidence.status`、`coverage`、`limitations` 与字段覆盖；③ 仅用 `ok=true` 的数据入模，`partial` 必须标注缺口，`blocked` / `auth_required` / `not_found` / `upstream_error` / `schema_changed` 不得当作 0；④ 若 Sofascore 被拦截或 Wyscout 未授权，改用用户提供导出、已授权账号或懂球帝/直播吧的可替代字段，并降低证据等级；⑤ 任何账号、Cookie、密码只从环境变量/用户安全输入读取，不写入提示词、输出、快照或 Git。
 
 **数据性质**：四源均为第三方数据。懂球帝、直播吧、Sofascore 的网页接口并非俱乐部/联赛官方统计或供应商 SDK；Wyscout 是经授权的商业数据 API。任何一项都只能称为“来自某第三方来源的真实数据”，不能称为“官方数据”，也不能承诺覆盖所有赛事、球员或指标。详细字段、口径与证据等级见 [data-dictionary.md](data-dictionary.md)。
+
+### 2.5 可插拔检索逻辑模块（v3.1.2）
+
+当任务需要绑定多个来源、把原始响应转换成消融属性、核查字段覆盖或生成审计包时，先读 [retrieval/README.md](retrieval/README.md)，并按其中的协议执行。该模块只规定“取数—验字段—判覆盖—定证据—裁决冲突—报缺口—留日志—交给推理”的接口，不改变消融模型的公式、权重或位置分类。
+
+- **选源与映射**：按 [retrieval/sources.yaml](retrieval/sources.yaml) 核对来源层级（L0–L3）、认证方式、允许的赛事/赛季、字段、更新频率与合规边界；按 [retrieval/field-map.md](retrieval/field-map.md) 将八类消融属性映射到规范字段，并记录每行的可接受层级、首选/备选源、缺失处理与证据上限。来源登记中的字段是待验收契约，不是实测成功的承诺。
+- **覆盖率与状态**：按 [retrieval/coverage-matrix.csv](retrieval/coverage-matrix.csv) 记录 `non_null_count / expected_count` 与样本量。`coverage_rate ≥ 0.8` 为 `available`；`0.5 ≤ coverage_rate < 0.8` 且其余门控通过为 `degraded`；`< 0.5` 不进入加权并记 `gap`。分母未知记 `undefined_denominator`，真实零不是缺失；失败/未授权/空响应不得填 0 或中位数，也不得静默用估计值补齐。
+- **证据与冲突**：按 [retrieval/evidence-rules.md](retrieval/evidence-rules.md) 给每项数据定 A/B/C/D 且结论强度不得越级；按 [retrieval/conflict-resolution.md](retrieval/conflict-resolution.md) 先判断口径是否可比，再按 L0 > L1 > L2 > L3 及同层规则裁决。不同口径保留两值并说明差异，不强行合并、不平均、不投票、不静默覆盖。
+- **推理侧消费**：每项属性必须带 `name/value/source/layer/coverage_rate/evidence_grade/status/gap_reason`。`available` 正常入模；`degraded` 进入加权但降权并标注不确定性；`gap` 不进入加权、写入限定条件且**不得当作 0**；`conflict` 未裁决时不进入加权，已裁决时只使用 `resolution.selected_value` 并至少降一级证据。缺失值不套用数值权重，缺口是证据约束而不是给球员的能力赋值。
+- **缺口与审计**：用 [retrieval/gap-report-template.md](retrieval/gap-report-template.md) 写明缺失原因、受影响的消融判断、结论降级与是否影响功能簇定位；日志须符合 [retrieval/retrieval-log.schema.json](retrieval/retrieval-log.schema.json)，只记查询、UTC 时间、来源、字段、样本量、覆盖率、失败原因和哈希，统一脱敏查询串、Cookie、Authorization、token 与私钥。缓存与限流按 [retrieval/cache-policy.md](retrieval/cache-policy.md) 与 [retrieval/rate-limit-policy.md](retrieval/rate-limit-policy.md) 执行，不绕过登录、付费墙或访问控制。
+- **接口与示例**：[retrieval/query-templates.md](retrieval/query-templates.md) 的十类查询模板给出目的、参数、请求字段、预期返回、失败处理、降级与等级判定；[retrieval/examples/query-example.json](retrieval/examples/query-example.json) 仅演示接口和状态转换，是合成夹具，不是球员真实数据，不得引用为证据。完成检索后，把带状态的属性结果交给下文角色属性域、消融矩阵与加权评价使用。
 
 ## 3. 核心概念表
 
@@ -96,11 +107,11 @@ outputs:
 
 ## 4. 主流程
 
-### 第 0 步：建立可追溯的真实数据底座（v3.1）
+### 第 0 步：建立可追溯的真实数据底座（v3.1.2）
 
-1. 先盘点任务提供的本地真实文件/授权数据，再按 [2.4 节](#24-v31-真实数据采集入口按需实取)运行内置采集器补齐缺口；把每次调用的 JSON 信封、快照哈希、HTTP 状态、覆盖量、失败状态记为数据底座清单。
+1. 先盘点任务提供的本地真实文件/授权数据，再按 [2.4 节](#24-v31-系列真实数据采集入口按需实取)运行内置采集器补齐缺口；把每次调用的 JSON 信封、快照哈希、HTTP 状态、覆盖量、失败状态记为数据底座清单。需要跨源绑定属性或审计时，按 [2.5 节](#25-可插拔检索逻辑模块v312) 与 `retrieval/` 协议记录覆盖率、证据状态、冲突与缺口。
 2. 以“球员唯一 ID 在指定赛季/赛事有真实记录”为准做实体对齐；同名、跨队、跨赛事 ID 不得猜配。不能唯一确认球员时报告候选与歧义，或询问出生年/球队/赛季。
-3. 把采集到的字段按 [data-dictionary.md](data-dictionary.md) 映射到角色属性域，记录原始单位、分母与样本量；只有展示数据（榜单、概览、文章）时标 B/C 级，不能冒充 A 级事件/追踪数据。
+3. 把采集到的字段按 [data-dictionary.md](data-dictionary.md) 与 `retrieval/field-map.md` 映射到角色属性域，记录原始单位、分母与样本量；只有展示数据（榜单、概览、文章）时标 B/C 级，不能冒充 A 级事件/追踪数据；只有 `available` 与按规则降权的 `degraded` 属性可以进入加权，`gap` 必须留白并写入限定条件。
 4. 若核心维度无真实数据（如 Wyscout 未授权、Sofascore 403、直播吧只有文本），保留该缺口并降级结论强度，不用合成数据补齐。
 
 ### 第 1 步：登记范围，把位置标签降级为假设
@@ -324,7 +335,7 @@ outputs:
 ### 11.1 主评估
 
 ```text
-请使用 player-ablation-evaluator v3.1.0 评价【球员】，时期【起止/赛季】，赛事【范围】。
+请使用 player-ablation-evaluator v3.1.2 评价【球员】，时期【起止/赛季】，赛事【范围】。
 候选角色：【角色1、角色2/由你提出并标明为假设】。
 球队与体系语境：【球队、阵型、有球/无球角色、队友、教练要求；未知写未知】。
 可用数据：【逐场/汇总文件，或注明“未提供，请按 v3.1 采集器实取”】。

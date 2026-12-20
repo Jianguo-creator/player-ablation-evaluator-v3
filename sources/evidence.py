@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = "3.1.0"
+SCHEMA_VERSION = "3.1.2"
 _SENSITIVE_KEYS = {
     "token",
     "access_token",

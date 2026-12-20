@@ -1,0 +1,222 @@
+{
+  "example_only": true,
+  "synthetic_notice": "合成接口样例：球员、赛季、赛事、数值、样本量、候选冲突与覆盖率全部为解释结构而虚构，不是任何真实球员的数据，也不是一次实际检索结果。真实检索必须由合规适配器返回并按本模块规则计算；不得复制本文件的数值进入报告。",
+  "player": "示例球员（完全虚构）",
+  "season": "2025/26（合成示例）",
+  "role_candidates": ["central_midfielder"],
+  "retrieval_log_id": "EXAMPLE-RETRIEVAL-LOG-0001",
+  "attributes": [
+    {
+      "name": "passing_progression",
+      "value": 0.56,
+      "source": "dongqiudi",
+      "layer": "L2",
+      "coverage_rate": 0.62,
+      "evidence_grade": "B",
+      "status": "degraded",
+      "gap_reason": "field_coverage_low"
+    },
+    {
+      "name": "chance_creation",
+      "value": 0.68,
+      "source": "dongqiudi",
+      "layer": "L2",
+      "coverage_rate": 0.9,
+      "evidence_grade": "B",
+      "status": "available",
+      "gap_reason": null
+    },
+    {
+      "name": "finishing",
+      "value": null,
+      "source": null,
+      "layer": null,
+      "coverage_rate": 0.75,
+      "evidence_grade": "B",
+      "status": "conflict",
+      "gap_reason": "source_conflict_unresolved"
+    },
+    {
+      "name": "physical_energy",
+      "value": null,
+      "source": null,
+      "layer": null,
+      "coverage_rate": null,
+      "evidence_grade": null,
+      "status": "gap",
+      "gap_reason": "field_not_open"
+    }
+  ],
+  "gaps": [
+    {
+      "attribute": "physical_energy",
+      "field": "distance_covered",
+      "gap_reason": "field_not_open",
+      "missing_reason": "未开放",
+      "impact": "无法覆盖 distance_covered、sprints、explosive_bursts 等追踪维度；不进入加权、不进入消融矩阵，写入限定条件，不推断球员跑动弱。",
+      "affects_weighting": true
+    }
+  ],
+  "conflicts": [
+    {
+      "attribute": "finishing",
+      "field": "shots",
+      "status": "conflict",
+      "value": null,
+      "resolution": {
+        "status": "unresolved_tie",
+        "rule": "none",
+        "priority_order": ["L0", "L1", "L2", "L3"],
+        "selected_source": null,
+        "selected_value": null,
+        "selected_snapshot_id": null,
+        "for_weighting": false,
+        "downgrade": "none_unresolved",
+        "required_limit_statement": "两个同层候选在口径、有效样本量、覆盖率和新鲜度上仍平手；不得取平均或任选一个入加权，需补充可复核的原始事件或更高层级来源。"
+      },
+      "candidates": [
+        {
+          "source_id": "dongqiudi",
+          "layer": "L2",
+          "value": 38,
+          "unit": "次",
+          "definition_id": "synthetic_shots_definition_v1",
+          "scope": {"season": "2025/26（合成示例）", "competition": "示例联赛（合成）", "window": "synthetic_regular_season"},
+          "coverage_rate": 0.75,
+          "sample_minutes": 560,
+          "sample_matches": 8,
+          "evidence_grade": "B",
+          "fetched_at": "2026-12-20T10:15:00Z",
+          "snapshot_id": "EXAMPLE-SNAP-DQ-01"
+        },
+        {
+          "source_id": "zhibo8",
+          "layer": "L2",
+          "value": 41,
+          "unit": "次",
+          "definition_id": "synthetic_shots_definition_v1",
+          "scope": {"season": "2025/26（合成示例）", "competition": "示例联赛（合成）", "window": "synthetic_regular_season"},
+          "coverage_rate": 0.75,
+          "sample_minutes": 560,
+          "sample_matches": 8,
+          "evidence_grade": "B",
+          "fetched_at": "2026-12-20T10:15:00Z",
+          "snapshot_id": "EXAMPLE-SNAP-ZB8-01"
+        }
+      ],
+      "conflict_type": "value_difference",
+      "excluded_candidates": [],
+      "explanation": "仅演示同层未裁决冲突的结构与安全出口；两值均为虚构，不代表上述平台曾返回这些统计。"
+    }
+  ],
+  "limitations": [
+    "本文件是合成接口夹具，不是实际检索结果，全部数值与样本均为虚构。",
+    "passing_progression 的覆盖率为 0.62（0.5 ≤ rate < 0.8），只能降权使用，不得静默当作 available。",
+    "chance_creation 的 available 只表示满足本模块进入加权的门槛；B 级聚合证据不能支撑强因果或不可替代的绝对断言。",
+    "physical_energy 属于证据缺口：真实数据未开放/未覆盖，既不是 0，也不能写成“球员不跑动”。",
+    "finishing 存在未裁决冲突：保留两值与口径，for_weighting=false，不得平均、投票或任选一个。"
+  ],
+  "sample": {
+    "sample_matches": 8,
+    "sample_minutes": 560,
+    "note": "合成占位；真实运行时填真实样本量并据此判定小样本。"
+  },
+  "quality_flags": [
+    "synthetic_example_not_real_data",
+    "coverage_between_0.5_and_0.8",
+    "unresolved_source_conflict",
+    "tracking_fields_unavailable"
+  ],
+  "retrieval_request": {
+    "template_id": "T02",
+    "operation": "query_player_season_stats",
+    "player": {"name": "示例球员（完全虚构）", "source_player_id": "EXAMPLE-P0001"},
+    "season": "2025/26（合成示例）",
+    "competition": "示例联赛（合成）",
+    "role_candidates": ["central_midfielder"],
+    "required_fields": [
+      "appearances",
+      "minutes_played",
+      "key_passes",
+      "shots",
+      "distance_covered"
+    ],
+    "filters": {
+      "include_penalties": true,
+      "window": "synthetic_regular_season",
+      "competition_scope": "league_only"
+    },
+    "source_scope": ["dongqiudi", "zhibo8"],
+    "notes": "T01 身份核验、T07 身体/跑动探测与 T10 缺口探测在执行时同样须各自留日志，本示例仅展示归一化接口示例。"
+  },
+  "example_metadata": {
+    "example_version": "3.1.2",
+    "protocol_version": "3.1.2",
+    "schema_binding": "audit_log_example 应符合 ../retrieval-log.schema.json；synthetic bundle 不是 schema 校验对象。",
+    "real_data_policy": "示例不进入实际报告、覆盖矩阵或加权；真实值必须来自有来源、时间戳与响应校验的查询。"
+  },
+  "audit_log_example": {
+    "schema_version": "3.1.2",
+    "log_id": "EXAMPLE-RETRIEVAL-LOG-0001",
+    "created_at": "2026-12-20T10:20:00Z",
+    "player_context": {
+      "player": "示例球员（完全虚构）",
+      "player_id": "EXAMPLE-P0001",
+      "season": "2025/26（合成示例）",
+      "competition": "示例联赛（合成）"
+    },
+    "entries": [
+      {
+        "event_id": "evt-example-0001",
+        "timestamp": "2026-12-20T10:15:00Z",
+        "template_id": "T02",
+        "operation": "query_player_season_stats",
+        "source": {
+          "id": "dongqiudi",
+          "layer": "L2",
+          "base_url": "https://www.dongqiudi.com",
+          "adapter_version": "example-only-3.1.2"
+        },
+        "request": {
+          "method": "GET",
+          "endpoint_template": "/example/public-api/players/{player_id}/season-stats",
+          "params": {
+            "player_id": "EXAMPLE-P0001",
+            "season": "2025/26-example",
+            "competition": "example-league",
+            "fields": "appearances,minutes_played,key_passes,shots"
+          },
+          "fields": ["appearances", "minutes_played", "key_passes", "shots"],
+          "requested_url_redacted": "https://www.dongqiudi.com/example/public-api/players/EXAMPLE-P0001/season-stats"
+        },
+        "outcome": {
+          "status": "success",
+          "http_status": 200,
+          "attempt": 1,
+          "max_attempts": 3,
+          "failure_code": null,
+          "failure_message": null,
+          "retryable": false,
+          "retry_after_seconds": null,
+          "duration_ms": 240
+        },
+        "response": {
+          "returned_fields": ["appearances", "minutes_played", "key_passes", "shots"],
+          "records_returned": 1,
+          "sample": {"sample_matches": 8, "sample_minutes": 560, "expected_count": 10, "non_null_count": 9},
+          "coverage_rate": 0.9,
+          "evidence_grade": "B",
+          "value_status": "observed_value",
+          "response_sha256": null
+        },
+        "cache": {"hit": false, "cache_key_fingerprint": null, "ttl_seconds": 21600},
+        "redactions_applied": ["transport_headers"]
+      }
+    ],
+    "redaction": {
+      "applied": true,
+      "policy_version": "3.1.2",
+      "removed_fields": ["transport_headers", "raw_response_body"]
+    }
+  }
+}

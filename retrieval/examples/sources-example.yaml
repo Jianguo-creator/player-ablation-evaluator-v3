@@ -1,0 +1,120 @@
+# 配置示例：展示如何登记“层级—字段—限流—证据—合规”信息。
+# 本文件是 sources.yaml 的结构示例，不是完整注册表或连接测试报告。
+# 是否可用必须以授权、站点条款、真实响应验收为准；本文不含任何凭据。
+schema_version: "3.1.2"
+example_notice: >-
+  示例仅列少量代表字段用于说明结构，不是完整契约；真实运行时以 ../sources.yaml 为准。
+  示例中没有发起任何请求，也没有任何真实球员数据。
+sources:
+  - id: "dongqiudi"
+    name: "懂球帝（示例条目）"
+    layer: "L2"
+    base_url: "https://www.dongqiudi.com"
+    auth_type: "none"
+    rate_limit:
+      requests_per_minute: 12
+      max_concurrency: 1
+      burst: 2
+    coverage: "公开页面实际列出的足球赛事、赛季与榜单；不承诺所有联赛或历史完整。"
+    fields:                 # 示例节选；完整字段见 ../sources.yaml
+      - player_profile
+      - appearances
+      - minutes_played
+      - goals
+      - assists
+      - shots
+      - key_passes
+      - match_results
+    field_language: "中文"
+    update_frequency: "榜单或比赛数据更新后；无固定时延保证。"
+    reliability_notes: "消费级聚合统计；字段完整时通常为 B 级证据，口径可能与官方报告不一致。"
+    known_gaps: "逐帧事件流不开放；高阶跑动字段覆盖不稳定；xG/xA、受压出球、追踪坐标等通常不可得。"
+    evidence_grade_default: "B"
+    evidence_grade_range: ["B"]
+    legal_or_tos_notes: "仅按站点条款与 robots 访问公开内容；不绕过登录、验证码或访问控制；不任意转载全文。"
+    adapter_status: "example_only：已有通用采集器可处理部分公开榜单/赛程，字段绑定仍以真实响应为准。"
+
+  - id: "zhibo8"
+    name: "直播吧（示例条目）"
+    layer: "L2"
+    base_url: "https://www.zhibo8.com"
+    auth_type: "none"
+    rate_limit:
+      requests_per_minute: 6
+      max_concurrency: 1
+      burst: 2
+    coverage: "公开足球赛程、比分与页面列出的赛事内容；赛季和统计项不固定。"
+    fields:                 # 示例节选；完整字段见 ../sources.yaml
+      - schedule
+      - match_results
+      - score
+      - match_events
+      - match_stats
+      - shots
+      - cards
+      - news_article
+    field_language: "中文"
+    update_frequency: "赛前赛程、比赛期间比分/事件、赛后新闻或技术统计。"
+    reliability_notes: >-
+      消费级聚合平台。结构化实时比分/事件/技术统计为 B 级但权威性有限；
+      纯新闻、编辑文字或单方观察为 C 级。
+    known_gaps: "未接入 Opta/Stats Perform 标准接口；高级跑动、坐标、xG/xA 与逐帧事件流不保证；文字时间线不等于结构化事件流。"
+    evidence_grade_default: "B"
+    evidence_grade_range: ["B", "C"]
+    evidence_grade_by_content:
+      structured_match_data: "B"
+      editorial_or_observation: "C"
+    legal_or_tos_notes: "遵守站点条款、robots 与频率限制；不绕过反爬、验证码或登录；新闻正文只做必要摘录并记录来源。"
+    adapter_status: "example_only：部分赛程/新闻可采；事件与技术统计解析需验收。"
+
+  - id: "opta"
+    name: "专业事件数据（示例条目，不代表已订阅）"
+    layer: "L1"
+    base_url: "https://www.statsperform.com"
+    auth_type: "api_key"   # 仅说明认证方式；示例不含密钥
+    rate_limit:
+      requests_per_minute: 60
+      max_concurrency: 2
+      burst: 5
+    coverage: "仅按已授权合同确定的联赛、赛季和字段；本示例不声明已获得任何授权。"
+    fields:                 # 示例节选；完整字段见 ../sources.yaml
+      - player_profile
+      - minutes_played
+      - progressive_passes
+      - key_passes
+      - xa
+      - xg
+      - tackle_success_rate
+      - total_duels
+      - coordinates
+    field_language: "英文"
+    update_frequency: "由供应商更新；按合同与响应中的版本/时间标记验收。"
+    reliability_notes: "专业事件/追踪数据默认最高 A，但只有原始事件/坐标口径可复核时才能判 A；未核验聚合最高 B。"
+    known_gaps: "覆盖取决于合同；未订阅的字段/联赛为 gap；模型口径与版本须逐字段登记。"
+    evidence_grade_default: "B"
+    evidence_grade_range: ["A", "B"]
+    legal_or_tos_notes: "仅通过已授权 API 与合同允许的凭据访问；不绕过配额、地域或权限限制；密钥不进入示例、日志或缓存。"
+    adapter_status: "example_only：未配置凭据，未发起请求。"
+
+  - id: "manual_observation_l3"
+    name: "人工观察/媒体报道（离线示例）"
+    layer: "L3"
+    base_url: "https://example.invalid/manual-observation"
+    auth_type: "none"
+    rate_limit:
+      requests_per_minute: 0
+      max_concurrency: 0
+      burst: 0
+    coverage: "已明确日期、赛事、观察对象和出处的人工观察或媒体记录；不属于自动采集。"
+    fields:
+      - tactical_role_note
+      - media_observation
+      - injury_status
+    field_language: "中文"
+    update_frequency: "离线录入/报道发布时。"
+    reliability_notes: "单一观察或媒体，默认 C；仅作定性背景或待核验线索，不单独支撑核心结论或数值加权；推测属 D。"
+    known_gaps: "无系统分母与完整样本；通常不能计算覆盖率；应核对时效、出处与偏见。"
+    evidence_grade_default: "C"
+    evidence_grade_range: ["C", "D"]
+    legal_or_tos_notes: "只录入合法取得且允许分析的摘录；不留存无关个人信息或未授权全文；不记录凭据。"
+    adapter_status: "offline_example_only：无网络适配器，base_url 为占位地址。"
